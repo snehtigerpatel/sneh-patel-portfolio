@@ -1,33 +1,138 @@
 ---
 import Layout from '../components/Layout.astro';
-const projects = [
+const groups = [
   {
-    id: 'project-one',
-    title: 'Project One',
-    description: 'A short description of project one, what it does and tech used.',
-    link: '#'
+    id: 'engineering',
+    kicker: 'Group 01 · Engineering', kickerClass: 'kicker-data', ruleClass: 'chapter-rule-data',
+    title: 'Engineering',
+    blurb: 'The day job and the builds — data pipelines by profession, side projects by curiosity.',
+    cards: [
+      {
+        id: 'career',
+        tag: 'Career', tagClass: 'tag-data', cardClass: 'card-data',
+        title: 'Career — JPMorganChase · Comcast',
+        description: 'Strategic Data Engineering Leader at JPMorganChase; previously Comcast, Oct 2018–Dec 2025; internships at Chubb and Bayada.',
+        link: '/about', linkLabel: 'More about the work'
+      },
+      {
+        id: 'entd',
+        tag: 'Data Engineering · Python', tagClass: 'tag-data', cardClass: 'card-data',
+        title: 'ENTD — Encrypted Network Traffic Detection',
+        description: 'A Python 3 program that analyses packet captures to distinguish benign from malicious traffic over port 443 (SSL/TLS). Built Sep 2017–Jun 2018.',
+        link: 'https://github.com/snehtigerpatel/', linkLabel: 'View on GitHub'
+      }
+    ]
   },
   {
-    id: 'project-two',
-    title: 'Project Two',
-    description: 'Short description of project two.',
-    link: '#'
+    id: 'cricket',
+    kicker: 'Group 02 · Cricket', kickerClass: 'kicker-cricket', ruleClass: 'chapter-rule-cricket',
+    title: 'Cricket',
+    blurb: 'The club, the tournament, the agency and the league — everything on the field.',
+    cards: [
+      {
+        id: 'warhawks-sbyt',
+        tag: 'Founder & Manager', tagClass: 'tag-cricket', cardClass: 'card-cricket', pop: true,
+        title: 'Philadelphia Warhawks — SBYT Youth Cricket Tournament',
+        description: 'Founder and manager of the Philadelphia Warhawks. SBYT 2026 brought 83 teams, 844 players and 129 matches across 9 states, with games streamed live. Season 3 comes to New Jersey, March–April 2027, building toward 100 teams from across the USA.',
+        image: '/photos/sbyt-2026-teams-outdoor-2.jpg', imageAlt: 'SBYT 2026 teams lined up on the outfield with the trophy',
+        link: 'https://www.instagram.com/philadelphiawarhawks/', linkLabel: 'View project'
+      },
+      {
+        id: 'bpl',
+        tag: 'Founder & President', tagClass: 'tag-cricket', cardClass: 'card-cricket',
+        title: 'Bensalem Premier League',
+        description: 'Founder and President of the Bensalem Premier League since February 2016.',
+        link: 'https://www.cricclubs.com/BPLPA', linkLabel: 'View on CricClubs'
+      },
+      {
+        id: 'cricketera',
+        tag: 'Cricket Talent Agency', tagClass: 'tag-cricket', cardClass: 'card-cricket', pop: true,
+        title: 'Cricketera — @officialcricketera',
+        description: 'Cricket talent agency connecting players to leagues worldwide. Player and partner inquiries by DM.',
+        link: 'https://www.instagram.com/officialcricketera/', linkLabel: 'View on Instagram',
+        extraLink: { label: 'Player registration form', url: 'https://forms.gle/xz5QPcz9MgCmnNxX9' }
+      },
+      {
+        id: 'personal',
+        tag: 'The Manager’s View', tagClass: 'tag-cricket', cardClass: 'card-cricket',
+        title: 'Cricket, up close — @snehtigerpatel',
+        description: 'The manager’s view: reels, indoor cricket and life around the game.',
+        link: 'https://www.instagram.com/snehtigerpatel/', linkLabel: 'View project'
+      }
+    ]
+  },
+  {
+    id: 'entertainment',
+    kicker: 'Group 03 · Entertainment', kickerClass: 'kicker-agency', ruleClass: 'chapter-rule-agency',
+    title: 'Entertainment',
+    blurb: 'Live entertainment and experiences under the Warhawks name — a different stage from the cricket club.',
+    cards: [
+      {
+        id: 'warhawks-entertainment',
+        tag: 'Live Entertainment & Experiences', tagClass: 'tag-agency', cardClass: 'card-agency', pop: true,
+        title: 'Warhawks Entertainment — @warhawksentertainment',
+        description: 'Live entertainment and experiences — Indian × American culture, comedy and concerts. Based in PA, NJ and NY. First event: Kishor Kaka, June 2026. Next event in the works — potential artists to be announced.',
+        image: '/photos/kishor-kaka-stage.jpg', imageAlt: 'The Warhawks Entertainment team on stage at Comedy Night with Kishor Kaka and RJ Harshil',
+        link: 'https://www.instagram.com/warhawksentertainment/', linkLabel: 'View on Instagram'
+      }
+    ]
+  },
+  {
+    id: 'creative',
+    kicker: 'Group 04 · Creative', kickerClass: 'kicker-lens', ruleClass: 'chapter-rule-lens',
+    title: 'Creative',
+    blurb: 'Brands and photographs — the work behind the game.',
+    cards: [
+      {
+        id: 'spsm-marketing',
+        tag: 'Founder & Lead Strategist', tagClass: 'tag-agency', cardClass: 'card-agency',
+        title: 'SPSM Marketing — Social Media Management',
+        description: 'Founder of SPSM Marketing — social media campaigns and brand strategy for cricket leagues and clubs. Clients: Manhattan Yorkers (Instagram, past 2 years), Wolverines Cricket Club (2025), Philadelphia Warhawks (since inception), Millennium Cricket Leagues (past 2 years), and more.',
+        link: 'https://www.instagram.com/spsmmarketing/', linkLabel: 'View project'
+      },
+      {
+        id: 'photography',
+        tag: 'Photographer', tagClass: 'tag-lens', cardClass: 'card-lens',
+        title: 'Photography — @photographs.by.sneh',
+        description: 'Portraits and tournament moments from the game — players, academies and the bits between overs. A 31-portrait studio series ran through December 2026 into January 2027.',
+        image: '/photos/bridge-night-autumn.jpg', imageAlt: 'The Benjamin Franklin Bridge at night in autumn, photographed by Sneh Patel',
+        link: 'https://www.instagram.com/photographs.by.sneh/', linkLabel: 'View project'
+      }
+    ]
   }
 ];
 ---
 <Layout title="Projects — Sneh Patel">
   <section class="container py-16">
-    <h2 class="text-2xl font-bold mb-6">Projects</h2>
-    <div class="grid gap-6 md:grid-cols-2">
-      {projects.map(p => (
-        <article id={p.id} class="border rounded p-6">
-          <h3 class="font-semibold text-lg"><a class="text-accent" href={p.link}>{p.title}</a></h3>
-          <p class="text-slate-700 mt-2">{p.description}</p>
-          <div class="mt-4">
-            <a class="text-sm hover:underline" href={p.link}>View project →</a>
-          </div>
-        </article>
-      ))}
-    </div>
+    <span class="kicker kicker-data reveal">The Work, in Order</span>
+    <div class="chapter-rule chapter-rule-data reveal"></div>
+    <h2 class="display-title h-grad h-grad-data text-3xl md:text-4xl font-bold mb-3 reveal">The Scorecard</h2>
+    <p class="text-slate-300 mb-10 reveal">Data engineering first, then the game, the stage, the agency and the lens — everything I build, run, shoot or manage, in one place.</p>
+    {groups.map(g => (
+      <section id={g.id} class="mb-14 reveal">
+        <span class={`kicker ${g.kickerClass}`}>{g.kicker}</span>
+        <div class={`chapter-rule ${g.ruleClass}`}></div>
+        <h3 class="display-title text-2xl md:text-3xl font-bold mb-2">{g.title}</h3>
+        <p class="text-slate-300 mb-6">{g.blurb}</p>
+        <div class="grid gap-6 md:grid-cols-2">
+          {g.cards.map(p => (
+            <article id={p.id} class:list={['project-card', p.cardClass, 'bg-card', 'border', 'rounded-lg', 'p-6', { 'card-pop': p.pop }]}>
+              {p.image && (<img class="card-img" src={p.image} alt={p.imageAlt} loading="lazy" />)}
+              <span class={`card-tag ${p.tagClass}`}>{p.tag}</span>
+              <h4 class="font-semibold text-lg mt-3"><a class="text-white hover:text-accent" href={p.link}>{p.title}</a></h4>
+              <p class="text-slate-300 mt-2">{p.description}</p>
+              <div class="mt-4">
+                <a class="text-sm text-accent hover:underline" href={p.link}>{p.linkLabel} <span class="card-arrow">→</span></a>
+              </div>
+              {p.extraLink && (
+                <div class="mt-2">
+                  <a class="text-sm text-accent hover:underline" href={p.extraLink.url}>{p.extraLink.label} <span class="card-arrow">→</span></a>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
   </section>
 </Layout>

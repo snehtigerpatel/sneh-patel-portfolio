@@ -1,20 +1,142 @@
 ---
 import Layout from '../components/Layout.astro';
+const teams = ['Jersey Giants', 'Mumbai Gymkhana', 'Philadelphia Warhawks', 'Indus CC', 'Warriors CC', 'Woodward CC', 'Red Lions CC', 'Jetha XI', 'Legends CC', 'Bensalem Fighters', 'Underdogs XI', 'Chicago Catchers', 'Samp Army', 'RDU Army', 'Daredevils CC', 'DD XI', 'Stumperz CC', 'Challengers CC', 'Drexel University CC'];
+const leagues = ['Millennium Cricket League', 'Greater Philadelphia Cricket League', 'Cricket League of New Jersey (CLNJ)', 'Bat & Ball Cricket League T-20', 'Delaware Cup', 'StarSportsUS', 'Philadelphia Metropolitan Cricket League', 'Washington Cricket League', 'US Cricket League (USCL)', 'Tennis Cricket League', 'Bensalem Premier League', 'NJSBCL', 'Samanvay Premier League', 'American College Cricket', 'NJ Premier League T20', 'New Jersey Premier Cricket League (NJPCL)', 'Delaware Premier League (DPL)', 'Turbo Cup', 'Philadelphia Premier League (PPL)', 'National College Cricket Association', 'Delaware United Cricket League (DUCL)', 'LA Open 2021 Championship', 'Prairie View Cricket Complex', 'South Jersey Cricket Festival', 'CS Bhullar and Maninder Kaur Bhullar Memorial Tournament', 'Minor League Cricket', 'Millennium Twenty20', 'Garden State Cup', 'Burlington County Premier League', 'British Officers Cricket Club', 'Greater Delaware Cricket League', 'Unity Cup 2023', 'Unity Cricket League'];
 ---
-<Layout title="About — Sneh Patel" description="About page">
+<Layout title="About — Sneh Patel" description="About Sneh Patel — Strategic Data Engineering Leader at JPMorganChase, MBA from Drexel, Philadelphia Warhawks, SBYT youth cricket and photography">
   <section class="container py-16">
-    <h2 class="text-2xl font-bold mb-4">About</h2>
-    <p class="mb-4">Write a longer bio here. Describe what you do, technologies you like, and the kinds of projects you build.</p>
+    <span class="kicker kicker-data reveal">The Player Card</span>
+    <h2 class="display-title h-grad h-grad-data text-3xl md:text-4xl font-bold mb-4 reveal">About Sneh</h2>
+    <div class="about-hero mb-2">
+      <img class="headshot reveal" src="/photos/headshot.jpg" alt="Portrait of Sneh Patel in a grey suit and black shirt" />
+      <div class="about-intro reveal" data-delay="120">
+        <p class="mb-4 text-slate-300">I’m Sneh Patel — a Strategic Data Engineering Leader at JPMorganChase and an MBA from Drexel University. I navigate the intersection of logic, creativity, and drive: data engineering by profession, cricket by obsession.</p>
+        <p class="mb-4 text-slate-300">By day I build the pipelines and platforms that turn raw data into decisions. Off the clock, I manage the Philadelphia Warhawks cricket club and run the SBYT youth cricket tournament — one of the biggest youth tournaments in the USA — build brands at SPSM Marketing, and photograph the game I love.</p>
+      </div>
+    </div>
 
-    <h3 class="text-xl font-semibold mt-8 mb-3">Skills</h3>
-    <ul class="list-disc ml-5 text-slate-700">
-      <li>Web development: HTML, CSS, JavaScript</li>
-      <li>Frameworks: Astro, React, Next.js (adjust)</li>
-      <li>Tooling: Git, Vercel, Tailwind CSS</li>
+    <!-- CHAPTER 01 · THE WORK -->
+    <h3 data-chapter="data" class="display-title h-grad h-grad-data text-2xl font-bold mt-12 mb-2 reveal"><span class="kicker kicker-data">Chapter 01 · The Work</span>Data Engineering</h3>
+    <div class="chapter-rule chapter-rule-data reveal"></div>
+    <p class="mb-4 text-slate-300 reveal">I’m a Strategic Data Engineering Leader at JPMorganChase, building high-performance, scalable ETL pipelines and real-time data processing — and optimising system performance across massive datasets.</p>
+    <p class="mb-6 reveal">
+      <span class="skill-chip">AWS</span><span class="skill-chip">MinIO</span><span class="skill-chip">Apache Spark (Scala)</span><span class="skill-chip">Python</span><span class="skill-chip">Unix</span><span class="skill-chip">SQL</span><span class="skill-chip">Databricks</span><span class="skill-chip">ETL Pipelines</span><span class="skill-chip">Real-Time Processing</span>
+    </p>
+    <blockquote class="quote-card reveal">
+      <p>“…strong technical capability and an excellent team-first mindset… I would confidently recommend Sneh Patel as a strong team player and a reliable engineer.”</p>
+      <footer>— <b>Sreekanth Rama</b> · LinkedIn recommendation</footer>
+    </blockquote>
+    <p class="mb-2 text-slate-300 reveal"><strong class="text-white">Certifications:</strong></p>
+    <p class="mb-4 reveal">
+      <span class="cert-chip">Python Certificate — OpenEDG Python Institute · Feb 2024</span><span class="cert-chip">Introduction to Amazon Web Services — Udemy · Aug 2018</span>
+    </p>
+
+    <h4 class="display-title text-xl font-bold mt-8 mb-3 reveal">Career</h4>
+    <ul class="career-list reveal">
+      <li><strong class="text-white">JPMorganChase</strong> — Senior Software Engineer <span class="career-date">Present</span></li>
+      <li><strong class="text-white">Comcast</strong> — Engineer II <span class="career-date">Mar 2022 – Dec 2025</span></li>
+      <li><strong class="text-white">Comcast</strong> — Engineer I <span class="career-date">Oct 2018 – Mar 2022</span></li>
+      <li><strong class="text-white">Chubb</strong> — Global Information Security Analyst <span class="career-date">While at Drexel</span></li>
+      <li><strong class="text-white">Bayada</strong> — Desktop Support Analyst <span class="career-date">While at Drexel</span></li>
     </ul>
 
-    <h3 class="text-xl font-semibold mt-8 mb-3">Resume</h3>
-    <p>You can add a PDF at <code>/public/resume.pdf</code> and link to it:</p>
-    <a href="/resume.pdf" class="text-accent">Download resume (PDF)</a>
+    <!-- CHAPTER 02 · THE EDUCATION -->
+    <h3 data-chapter="edu" class="display-title h-grad h-grad-edu text-2xl font-bold mt-12 mb-2 reveal"><span class="kicker kicker-edu">Chapter 02 · The Education</span>The Education</h3>
+    <div class="chapter-rule chapter-rule-edu reveal"></div>
+    <div class="max-w-2xl reveal">
+      <div class="edu-row">
+        <span class="edu-year">2019–2021</span>
+        <span><strong class="text-white">Master of Business Administration (MBA) — Drexel University</strong> <span class="edu-role">· Entrepreneurship and Innovative Management · President, Drexel Cricket Club</span></span>
+      </div>
+      <div class="edu-row">
+        <span class="edu-year">2013–2018</span>
+        <span><strong class="text-white">Bachelor of Science in Computer Engineering — Drexel University</strong> <span class="edu-role">· Minor in Electrical Engineering</span></span>
+      </div>
+    </div>
+
+    <!-- CHAPTER 03 · THE GAME -->
+    <h3 data-chapter="cricket" class="display-title h-grad h-grad-cricket text-2xl font-bold mt-12 mb-2 reveal"><span class="kicker kicker-cricket">Chapter 03 · The Game</span>Cricket, Management &amp; Coaching</h3>
+    <div class="chapter-rule chapter-rule-cricket reveal"></div>
+    <p class="mb-4 text-slate-300 reveal">Cricket is the defining constant in my life — a platform where I lead not just as a player, but as a mentor, manager and organiser. I manage the Philadelphia Warhawks and run the SBYT youth cricket tournament.</p>
+    <p class="mb-4 text-slate-300 reveal">SBYT 2026 brought together 83 teams, 844 players and 129 matches from 9 states. Season 3 comes to New Jersey in March–April 2027, building toward 100 teams from across the country.</p>
+    <p class="mb-4 text-slate-300 reveal">I also run Cricketera (<a class="text-accent" href="https://www.instagram.com/officialcricketera/">@officialcricketera</a>) — a cricket talent agency connecting players to leagues worldwide. Players can <a class="text-accent" href="https://forms.gle/xz5QPcz9MgCmnNxX9">register here</a>, and partners can reach out by DM.</p>
+    <figure class="photo-figure mb-6 reveal">
+      <img src="/photos/sbyt-2026-teams-outdoor-1.jpg" alt="SBYT 2026 teams lined up on the outfield with the trophy and the American flag" loading="lazy" />
+      <figcaption><b>SBYT 2026 — the teams.</b> Two of the 83 teams on finals day, with the trophy and the Stars and Stripes.</figcaption>
+    </figure>
+
+    <h4 class="display-title text-xl font-bold mt-8 mb-3 reveal">The Trophy Cabinet</h4>
+    <ul class="trophy-list text-slate-300 reveal">
+      <li>USCL T20 Champions 2023 — Philadelphia Warhawks</li>
+      <li>Delaware Cup T20 Champions 2025 and 2026</li>
+      <li>MCL T20 runners-up, three seasons running</li>
+      <li>SBYT 2026: 83 teams, 844 players, 129 matches, 9 states</li>
+    </ul>
+
+    <h4 class="display-title text-xl font-bold mt-8 mb-3 reveal">The Career So Far — Playing</h4>
+    <p class="mb-4 text-slate-300 reveal">I’ve been playing cricket since 2015 — around 55 games a year since 2016 — as a player, mentor, manager and organiser.</p>
+    <p class="mb-2 text-slate-300 reveal"><strong class="text-white">Teams represented:</strong></p>
+    <p class="mb-6 reveal">{teams.map(t => (<span class="chip">{t}</span>))}</p>
+    <details class="league-details mb-6 reveal">
+      <summary>34 Leagues Played In — Tap to See Them All</summary>
+      <p>{leagues.map(l => (<span class="chip chip-league">{l}</span>))}</p>
+    </details>
+    <p class="mb-4 text-slate-300 reveal">I’ve also been a representative and manager for Samp Army — including the Abu Dhabi T10 2024 and ZimAfro T10 — alongside players and coaches including Faf du Plessis, Imad Wasim, Lance Klusener and Trevor Penney. I’m co-founder of the Morrisville Unity Cricket Franchise (US Masters T10).</p>
+    <figure class="photo-figure mb-6 reveal">
+      <img src="/photos/samp-army-abu-dhabi-t10-2024.jpg" alt="Samp Army team photo at Zayed Cricket Stadium, Abu Dhabi T10 2024" loading="lazy" />
+      <figcaption><b>Samp Army — Abu Dhabi T10, 2024.</b> The squad at Zayed Cricket Stadium.</figcaption>
+    </figure>
+
+    <h4 class="display-title text-xl font-bold mt-8 mb-3 reveal">Leadership &amp; Community</h4>
+    <ul class="lead-list text-slate-300 reveal">
+      <li><strong class="text-white">Founder &amp; President, Bensalem Premier League</strong> — <span class="lead-date">Feb 2016 – present</span></li>
+      <li><strong class="text-white">Cricket Coach, Rajasthan Royals Academy NJ</strong> — <span class="lead-date">Jan 2026 – present</span></li>
+      <li><strong class="text-white">Cricket Coach, Rising Stars Cricket Academy</strong> — <span class="lead-date">Oct 2024 – Oct 2025</span></li>
+      <li><strong class="text-white">Secretary, Philadelphia Metropolitan Cricket League</strong> — <span class="lead-date">Feb 2019 – Dec 2020</span></li>
+      <li><strong class="text-white">Volunteer, BAPS Charities</strong> — <span class="lead-date">May 2007 – present</span></li>
+    </ul>
+
+    <!-- CHAPTER 04 · THE STAGE -->
+    <h3 data-chapter="entertainment" class="display-title h-grad h-grad-agency text-2xl font-bold mt-12 mb-2 reveal"><span class="kicker kicker-agency">Chapter 04 · The Stage</span>Warhawks Entertainment</h3>
+    <div class="chapter-rule chapter-rule-agency reveal"></div>
+    <p class="mb-4 text-slate-300 reveal">I also run Warhawks Entertainment (<a class="text-accent" href="https://www.instagram.com/warhawksentertainment/">@warhawksentertainment</a>) — live entertainment and experiences, Indian × American culture, comedy and concerts across PA, NJ and NY. Our first event was Comedy Night with Kishor Kaka &amp; RJ Harshil in June 2026; the next one is in the works, with potential artists to be announced.</p>
+    <figure class="photo-figure mb-6 reveal">
+      <img src="/photos/kishor-kaka-stage.jpg" alt="The Warhawks Entertainment team on stage at Comedy Night with Kishor Kaka and RJ Harshil, June 2026" loading="lazy" />
+      <figcaption><b>Comedy Night with Kishor Kaka &amp; RJ Harshil, June 2026.</b> The first Warhawks Entertainment event.</figcaption>
+    </figure>
+
+    <!-- CHAPTER 05 · THE AGENCY -->
+    <h3 data-chapter="agency" class="display-title h-grad h-grad-agency text-2xl font-bold mt-12 mb-2 reveal"><span class="kicker kicker-agency">Chapter 05 · The Agency</span>SPSM Marketing</h3>
+    <div class="chapter-rule chapter-rule-agency reveal"></div>
+    <p class="mb-4 text-slate-300 reveal">I’m the founder and lead strategist of SPSM Marketing, building brand identities, social media campaigns and content strategies — working with multiple cricket leagues, local businesses and independent creators. I’ve also served as Marketing &amp; Creative Lead for the Manhattan Yorkers, the Millennium Cricket Leagues and the Philadelphia Warhawks.</p>
+    <ul class="gig-list text-slate-300 reveal">
+      <li><strong class="text-white">Manhattan Yorkers</strong> — Instagram management · <span class="gig-year">Past 2 years</span> — <a class="text-accent" href="https://www.instagram.com/TheManhattanYorkers/">@TheManhattanYorkers</a></li>
+      <li><strong class="text-white">Wolverines Cricket Club</strong> · <span class="gig-year">2025</span> — <a class="text-accent" href="https://www.instagram.com/ClubCricketWolverines/">@ClubCricketWolverines</a></li>
+      <li><strong class="text-white">Philadelphia Warhawks</strong> — entirely · <span class="gig-year">Since inception</span> — <a class="text-accent" href="https://www.instagram.com/PhiladelphiaWarhawks/">@PhiladelphiaWarhawks</a></li>
+      <li><strong class="text-white">Millennium Cricket Leagues</strong> · <span class="gig-year">Past 2 years</span> — <a class="text-accent" href="https://www.instagram.com/MillenniumCricketLeague/">@MillenniumCricketLeague</a></li>
+      <li><strong class="text-white">And more</strong></li>
+    </ul>
+
+    <!-- CHAPTER 06 · THE LENS -->
+    <h3 data-chapter="lens" class="display-title h-grad h-grad-lens text-2xl font-bold mt-12 mb-2 reveal"><span class="kicker kicker-lens">Chapter 06 · The Lens</span>Photography</h3>
+    <div class="chapter-rule chapter-rule-lens reveal"></div>
+    <p class="mb-4 text-slate-300 reveal">My photography journey started with an instinct, quietly transforming a hobby into a dynamic side hustle — finding the magnificent in the mundane. I shoot portraits and tournament moments on <a class="text-accent" href="https://www.instagram.com/photographs.by.sneh/">@photographs.by.sneh</a>, and I’m also a drone photographer and visual storyteller, capturing sporting and cinematic visuals that elevate brand narratives.</p>
+    <figure class="photo-figure mb-6 reveal">
+      <img src="/photos/throwback-atlanta-open.jpg" alt="Sneh Patel in a teal hoodie with a fellow cricketer at the Atlanta Open" loading="lazy" />
+      <figcaption><b>Atlanta Open.</b> Cricket takes you places — and puts you in the same frame as the superstars.</figcaption>
+    </figure>
+
+    <p class="pull-quote reveal">“My philosophy: to derive meaning from the work, find balance in the action, and foster growth from the experience.”</p>
+
+    <h3 class="display-title text-2xl font-bold mt-10 mb-3 reveal">Where to Find Me</h3>
+    <p class="reveal">
+      <a class="chip" href="https://www.linkedin.com/in/ssp27">LinkedIn — Sneh Patel</a>
+      <a class="chip" href="https://www.instagram.com/snehtigerpatel/">@snehtigerpatel — personal</a>
+      <a class="chip" href="https://www.instagram.com/philadelphiawarhawks/">@philadelphiawarhawks — the club</a>
+      <a class="chip" href="https://www.instagram.com/photographs.by.sneh/">@photographs.by.sneh — photography</a>
+      <a class="chip" href="https://www.instagram.com/spsmmarketing/">@spsmmarketing — SPSM Marketing</a>
+      <a class="chip" href="https://www.instagram.com/officialcricketera/">@officialcricketera — Cricketera</a>
+      <a class="chip" href="https://www.instagram.com/warhawksentertainment/">@warhawksentertainment — Warhawks Entertainment</a>
+    </p>
   </section>
 </Layout>

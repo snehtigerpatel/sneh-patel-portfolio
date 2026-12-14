@@ -1,0 +1,20 @@
+---
+/* Broadcast-style results ticker. Every item is a verified fact already
+   stated elsewhere on the site; decorative, so hidden from screen readers.
+   Content is duplicated for a seamless CSS scroll loop. */
+const items = [
+  '<b>USCL T20 Champions 2023</b>',
+  '<b>Delaware Cup T20 Champions 2025 &amp; 2026</b>',
+  'MCL T20 runners-up ×3',
+  'SBYT 2026 — 83 teams · 844 players · 129 matches · 9 states',
+  '<b>Season 3 — New Jersey, Mar–Apr 2027</b>',
+  'Samp Army · Abu Dhabi T10 2024',
+];
+const line = items.join(' &nbsp;✦&nbsp; ');
+---
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item" set:html={line + ' &nbsp;✦&nbsp; '} />
+    <span class="ticker-item" set:html={line + ' &nbsp;✦&nbsp; '} />
+  </div>
+</div>

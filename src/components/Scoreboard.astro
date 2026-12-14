@@ -1,0 +1,57 @@
+---
+/* Live-scoreboard strip for SBYT 2026 — count-up stats, vanilla JS, no deps.
+   Numbers are the verified SBYT 2026 figures; target is the Season 3 goal. */
+const stats = [
+  { value: 83, label: 'Teams' },
+  { value: 844, label: 'Players' },
+  { value: 129, label: 'Matches' },
+  { value: 9, label: 'States' },
+];
+---
+<div class="scoreboard reveal" data-countup>
+  <div class="scoreboard-head">
+    <span class="live-dot" aria-hidden="true"></span>
+    <span>SBYT 2026 · Final Score</span>
+    <span class="scoreboard-target">Target: 100 teams — Season 3 · New Jersey · Mar–Apr 2027</span>
+  </div>
+  <div class="scoreboard-grid">
+    {stats.map(s => (
+      <div class="scoreboard-cell">
+        <span class="scoreboard-num" data-count={s.value}>0</span>
+        <span class="scoreboard-label">{s.label}</span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var board = document.querySelector('[data-countup]');
+    if (!board) return;
+    var nums = board.querySelectorAll('[data-count]');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function setFinal() {
+      nums.forEach(function (el) { el.textContent = el.getAttribute('data-count'); });
+    }
+    if (reduced || !('IntersectionObserver' in window)) { setFinal(); return; }
+    var io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        obs.disconnect();
+        nums.forEach(function (el) {
+          var target = parseInt(el.getAttribute('data-count'), 10);
+          var start = null, dur = 1300;
+          function tick(ts) {
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased);
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      });
+    }, { threshold: 0.4 });
+    io.observe(board);
+  })();
+</script>

@@ -2,16 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-/* page variables — darker for stronger contrast */
+/* ============ ROUND 2 PALETTE (deepened in round 5) ============
+   Premium dark base, one accent per chapter so the site reads
+   organised at a glance:
+   · Data engineering  — cyan    #22d3ee (bright #67e8f9)
+   · Education (MBA)   — violet  #a78bfa (bright #c4b5fd)
+   · Cricket           — gold    #e9b949 (bright #fcd34d) + pitch green #4ade80
+   · Agency (SPSM)     — rose    #fb7185 (bright #fda4af)
+   · Photography       — amber   #fb923c (bright #fdba74) */
 :root {
-  --bg-center: rgba(6, 182, 212, 0.08); /* faint teal center */
-  --bg-mid: rgba(201, 154, 36, 0.88);      /* darker mid tone */
-  --bg-edge: rgba(2, 6, 12, 1);         /* very dark edge */
-  --bg-overlay: rgba(0, 0, 0, 0.52);    /* site-wide overlay to darken */
+  --bg-ink: #05080f;
+  --bg-ink-2: #070d1a;
+  --bg-panel: #0d1526;
+  --c-data: #22d3ee;
+  --c-data-bright: #67e8f9;
+  --c-data-deep: #0e7490;
+  --c-edu: #a78bfa;
+  --c-edu-bright: #c4b5fd;
+  --c-gold: #e9b949;
+  --c-gold-bright: #fcd34d;
+  --c-pitch: #4ade80;
+  --c-agency: #fb7185;
+  --c-agency-bright: #fda4af;
+  --c-lens: #fb923c;
+  --c-lens-bright: #fdba74;
   --max-width: 1100px;
 }
 
-/* full-page inside-out radial gradient + subtle "breath" animation */
+/* page variables — layered aurora glows on a deep ink base */
 html, body { height: 100%; }
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
@@ -20,13 +38,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
 
-  background: radial-gradient(
-    circle at 40% 35%,
-    var(--bg-center) 0%,
-    rgba(6, 182, 212, 0.04) 6%,
-    var(--bg-mid) 40%,
-    var(--bg-edge) 100%
-  );
+  background:
+    radial-gradient(ellipse 60% 45% at 12% 0%, rgba(34, 211, 238, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 40% at 92% 8%, rgba(167, 139, 250, 0.20) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 38% at 4% 88%, rgba(251, 113, 133, 0.12) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 50% at 50% 110%, rgba(233, 185, 73, 0.14) 0%, transparent 65%),
+    linear-gradient(180deg, #05080f 0%, #081020 55%, #05080f 100%);
   background-attachment: fixed;
   background-size: cover;
   position: relative;
@@ -37,23 +54,22 @@ body::after {
   content: "";
   position: fixed;
   inset: 0;
-  background: var(--bg-overlay);
+  background: rgba(0, 0, 0, 0.42);
   pointer-events: none;
   z-index: 5; /* behind content (content uses z-index >=10) */
 }
 
-/* animate radial slightly to feel alive */
-@keyframes radial-breathe {
-  0% { background-position: 40% 35%; transform: scale(1); }
-  50% { background-position: 45% 40%; transform: scale(1.02); }
-  100% { background-position: 40% 35%; transform: scale(1); }
+/* slow aurora drift so the page feels alive */
+@keyframes aurora-drift {
+  0%, 100% { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+  50% { background-position: 4% 3%, -3% 2%, 2% -2%, 0% -2%, 0% 0%; }
 }
 .background-animated {
-  animation: radial-breathe 18s ease-in-out infinite;
-  will-change: transform, background-position;
+  animation: aurora-drift 22s ease-in-out infinite;
+  will-change: background-position;
 }
 @media (prefers-reduced-motion: reduce) {
-  .background-animated { animation: none; transform: none; }
+  .background-animated { animation: none; }
 }
 
 /* layout container */
@@ -74,11 +90,13 @@ body::after {
   border: 1px solid rgba(255,255,255,0.06);
 }
 
-/* reveal animations for elements (used by IntersectionObserver / load) */
+/* reveal animations for elements (used by IntersectionObserver / load).
+   Round 5: slower, softer rise (650ms, 18px) with a premium ease — plus
+   staggered delays via data-delay, set by the reveal script in Layout. */
 .reveal {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 480ms cubic-bezier(.2,.9,.2,1), transform 480ms cubic-bezier(.2,.9,.2,1);
+  transform: translateY(18px);
+  transition: opacity 650ms cubic-bezier(.16,1,.3,1), transform 650ms cubic-bezier(.16,1,.3,1);
   will-change: opacity, transform;
 }
 .reveal-visible {
@@ -88,20 +106,42 @@ body::after {
 
 /* minor helpers for nav active state */
 .nav-link { transition: color 160ms, opacity 160ms; opacity: 0.95; color: #cbd5e1; }
-.nav-link.is-active { color: #06b6d4; opacity: 1; }
+.nav-link:hover { color: #fff; opacity: 1; }
+.nav-link.is-active { color: #22d3ee; opacity: 1; }
+
+/* smooth, visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* sticky header gains a glass background once the page scrolls */
+.site-header { transition: background-color 300ms, box-shadow 300ms, border-color 300ms; border-bottom: 1px solid transparent; }
+.site-header.header-scrolled {
+  background: rgba(5, 8, 15, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* footer links */
+footer a { transition: color 180ms; }
+footer a:hover { color: #fff; }
 
 /* improved logo visibility */
 .logo-wrap {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
-  padding: 0.18rem 0.6rem;               /* a little extra padding */
+  padding: 0.18rem 0.6rem;
   border-radius: 10px;
-  background: rgba(0,0,0,0.45);         /* darker, opaque backing */
+  background: rgba(0,0,0,0.45);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255,255,255,0.04);
-  box-shadow: 0 6px 18px rgba(2,6,12,0.6); /* lift from background */
+  box-shadow: 0 6px 18px rgba(2,6,12,0.6);
   z-index: 50;
 }
 .logo {
@@ -110,4 +150,648 @@ body::after {
   display: block;
   filter: drop-shadow(0 8px 18px rgba(0,0,0,0.6)) contrast(1.05) saturate(1.05);
   transform: translateZ(0);
+}
+
+/* ============ CHAPTER SYSTEM ============ */
+/* Broadcast-style kickers above section titles, one colour per chapter */
+.kicker {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #22d3ee;
+  margin-bottom: 0.5rem;
+}
+.kicker-data { color: #22d3ee; text-shadow: 0 0 18px rgba(34, 211, 238, 0.45); }
+.kicker-edu { color: #a78bfa; text-shadow: 0 0 18px rgba(167, 139, 250, 0.45); }
+.kicker-cricket { color: #e9b949; text-shadow: 0 0 18px rgba(233, 185, 73, 0.45); }
+.kicker-gold { color: #e9b949; text-shadow: 0 0 18px rgba(233, 185, 73, 0.45); }
+.kicker-agency { color: #fb7185; text-shadow: 0 0 18px rgba(251, 113, 133, 0.45); }
+.kicker-lens { color: #fb923c; text-shadow: 0 0 18px rgba(251, 146, 60, 0.45); }
+
+/* Gradient section headings (round 5) — white melting into the chapter
+   accent. Tasteful and readable; the hero name stays SOLID GOLD. */
+.h-grad {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.h-grad-data { background-image: linear-gradient(92deg, #ffffff 25%, #67e8f9 90%); }
+.h-grad-edu { background-image: linear-gradient(92deg, #ffffff 25%, #c4b5fd 90%); }
+.h-grad-cricket { background-image: linear-gradient(92deg, #ffffff 25%, #fcd34d 90%); }
+.h-grad-agency { background-image: linear-gradient(92deg, #ffffff 25%, #fda4af 90%); }
+.h-grad-lens { background-image: linear-gradient(92deg, #ffffff 25%, #fdba74 90%); }
+
+/* Gradient rule that opens each chapter — coloured per chapter */
+.chapter-rule {
+  height: 3px;
+  width: 72px;
+  border-radius: 9999px;
+  margin-bottom: 1.1rem;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+}
+.chapter-rule-data { background: linear-gradient(90deg, #22d3ee, #0e7490); }
+.chapter-rule-edu { background: linear-gradient(90deg, #a78bfa, #22d3ee); }
+.chapter-rule-cricket { background: linear-gradient(90deg, #e9b949, #4ade80); }
+.chapter-rule-agency { background: linear-gradient(90deg, #fb7185, #e9b949); }
+.chapter-rule-lens { background: linear-gradient(90deg, #fb923c, #e9b949); }
+
+/* Hero name — one solid gold, by request (was a cyan → violet → gold gradient) */
+.grad-text {
+  color: #e9b949;
+}
+
+/* Gradient CTA button with glow */
+.btn-glow {
+  background: linear-gradient(92deg, #22d3ee, #a78bfa);
+  color: #06121f;
+  box-shadow: 0 10px 28px rgba(34, 211, 238, 0.35), 0 4px 14px rgba(167, 139, 250, 0.25);
+  transition: transform 200ms cubic-bezier(.2,.9,.2,1), box-shadow 200ms;
+}
+.btn-glow:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 36px rgba(34, 211, 238, 0.45), 0 6px 18px rgba(167, 139, 250, 0.35);
+}
+.btn-glow:active { transform: translateY(0) scale(0.98); }
+
+/* Headline serif for big titles — editorial / scorecard feel */
+.display-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.01em;
+}
+
+/* Pulsing "live" dot */
+.live-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #4ade80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
+  animation: live-pulse 1.8s ease-out infinite;
+  vertical-align: middle;
+}
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+/* Broadcast ticker — scrolling results strip */
+.ticker {
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.35);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker-scroll 36s linear infinite;
+  will-change: transform;
+}
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-item {
+  display: inline-block;
+  padding: 0.55rem 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+.ticker-item b { color: #e9b949; font-weight: 700; }
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Scoreboard — SBYT 2026 stat panel */
+.scoreboard {
+  border: 1px solid rgba(233, 185, 73, 0.25);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(74, 222, 128, 0.06), 0 0 42px rgba(233, 185, 73, 0.07);
+}
+.scoreboard-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.scoreboard-target {
+  margin-left: auto;
+  color: #4ade80;
+  letter-spacing: 0.1em;
+}
+.scoreboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 640px) {
+  .scoreboard-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.scoreboard-cell {
+  padding: 1.1rem 0.75rem 1rem;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 220ms;
+}
+.scoreboard-cell:hover { background: rgba(233, 185, 73, 0.07); }
+.scoreboard-cell:hover .scoreboard-num { color: #fcd34d; text-shadow: 0 0 22px rgba(233, 185, 73, 0.4); }
+.scoreboard-cell + .scoreboard-cell { border-left: 1px solid rgba(255, 255, 255, 0.05); }
+.scoreboard-num {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.4rem;
+  line-height: 1;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.scoreboard-label {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+/* Project cards — hover lift + chapter-coloured accent edge + sliding arrow.
+   Round 5: deeper lift, slight scale, coloured glow shadow so cards pop. */
+.project-card {
+  position: relative;
+  transition: transform 260ms cubic-bezier(.16,1,.3,1), border-color 260ms, box-shadow 260ms, background-color 260ms;
+}
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+  opacity: 0;
+  transition: opacity 260ms;
+}
+.project-card:hover,
+.project-card:focus-within {
+  transform: translateY(-6px) scale(1.015);
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55), 0 0 32px rgba(34, 211, 238, 0.10);
+  background-color: rgba(255, 255, 255, 0.07);
+}
+.project-card:hover::before,
+.project-card:focus-within::before { opacity: 1; }
+
+/* Featured cards (Warhawks, Cricketera, Warhawks Entertainment) — an
+   animated gradient edge that slowly shimmers, brighter on hover. */
+.card-pop::before {
+  opacity: 0.85;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa, #e9b949, #fb7185, #22d3ee);
+  background-size: 300% 100%;
+  animation: edge-slide 6s linear infinite;
+}
+.card-pop:hover::before,
+.card-pop:focus-within::before {
+  opacity: 1;
+  box-shadow: 0 0 18px rgba(233, 185, 73, 0.35);
+}
+@keyframes edge-slide {
+  from { background-position: 0% 0; }
+  to { background-position: 300% 0; }
+}
+.project-card .card-arrow {
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(.2,.9,.2,1);
+}
+.project-card:hover .card-arrow,
+.project-card:focus-within .card-arrow { transform: translateX(5px); }
+/* Per-chapter card accents */
+.card-data::before { background: linear-gradient(90deg, #22d3ee, #0e7490); }
+.card-data:hover, .card-data:focus-within { border-color: rgba(34, 211, 238, 0.5); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55), 0 0 32px rgba(34, 211, 238, 0.14); }
+.card-cricket::before { background: linear-gradient(90deg, #e9b949, #4ade80); }
+.card-cricket:hover, .card-cricket:focus-within { border-color: rgba(233, 185, 73, 0.5); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55), 0 0 32px rgba(233, 185, 73, 0.16); }
+.card-agency::before { background: linear-gradient(90deg, #fb7185, #e9b949); }
+.card-agency:hover, .card-agency:focus-within { border-color: rgba(251, 113, 133, 0.5); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55), 0 0 32px rgba(251, 113, 133, 0.14); }
+.card-lens::before { background: linear-gradient(90deg, #fb923c, #e9b949); }
+.card-lens:hover, .card-lens:focus-within { border-color: rgba(251, 146, 60, 0.5); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55), 0 0 32px rgba(251, 146, 60, 0.14); }
+
+/* Role tags on cards — one tint per chapter */
+.card-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #22d3ee;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: rgba(34, 211, 238, 0.08);
+  border-radius: 9999px;
+  padding: 0.22rem 0.6rem;
+}
+.tag-data { color: #22d3ee; border-color: rgba(34, 211, 238, 0.35); background: rgba(34, 211, 238, 0.08); }
+.tag-edu { color: #a78bfa; border-color: rgba(167, 139, 250, 0.35); background: rgba(167, 139, 250, 0.08); }
+.tag-cricket { color: #e9b949; border-color: rgba(233, 185, 73, 0.35); background: rgba(233, 185, 73, 0.08); }
+.tag-agency { color: #fb7185; border-color: rgba(251, 113, 133, 0.35); background: rgba(251, 113, 133, 0.08); }
+.tag-lens { color: #fb923c; border-color: rgba(251, 146, 60, 0.35); background: rgba(251, 146, 60, 0.08); }
+
+/* Chips — teams, leagues, social links */
+.chip {
+  display: inline-block;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 9999px;
+  padding: 0.28rem 0.75rem;
+  margin: 0 0.35rem 0.45rem 0;
+  transition: border-color 180ms, background-color 180ms, transform 180ms;
+}
+a.chip:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  background: rgba(34, 211, 238, 0.12);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+.chip-league {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.65rem;
+  color: #cbd5e1;
+}
+/* Data-stack skill pills — cyan glass */
+.skill-chip {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #a5f3fc;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 9999px;
+  padding: 0.3rem 0.8rem;
+  margin: 0 0.4rem 0.5rem 0;
+  transition: border-color 180ms, background-color 180ms, transform 180ms;
+}
+.skill-chip:hover { border-color: rgba(34, 211, 238, 0.6); background: rgba(34, 211, 238, 0.16); transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 18px rgba(34, 211, 238, 0.12); }
+/* Certification pills — violet glass */
+.cert-chip {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #ddd6fe;
+  background: rgba(167, 139, 250, 0.1);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 9999px;
+  padding: 0.3rem 0.8rem;
+  margin: 0 0.4rem 0.5rem 0;
+}
+
+/* Trophy cabinet list */
+.trophy-list { list-style: none; margin-left: 0; }
+.trophy-list li {
+  position: relative;
+  padding: 0.55rem 0 0.55rem 1.9rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+.trophy-list li:last-child { border-bottom: 0; }
+.trophy-list li::before {
+  content: "🏆";
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  font-size: 1rem;
+  filter: saturate(1.2);
+}
+
+/* Gig rows — SPSM client list (rose left edge for the agency chapter) */
+.gig-list { list-style: none; margin-left: 0; }
+.gig-list li {
+  padding: 0.6rem 0 0.6rem 0.9rem;
+  border-left: 3px solid rgba(251, 113, 133, 0.55);
+  margin-bottom: 0.55rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 8px 8px 0;
+  transition: transform 220ms cubic-bezier(.16,1,.3,1), background-color 220ms, border-color 220ms;
+}
+.gig-list li:hover { transform: translateX(4px); background: rgba(255, 255, 255, 0.06); border-left-color: #fb7185; }
+.gig-list .gig-year {
+  color: #e9b949;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+/* Recommendation / quote card — cyan glass with big quote mark */
+.quote-card {
+  position: relative;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-left: 4px solid #22d3ee;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(167, 139, 250, 0.06));
+  padding: 1.25rem 1.4rem 1.1rem;
+  margin: 1.5rem 0;
+}
+.quote-card::before {
+  content: "“";
+  position: absolute;
+  top: -0.4rem;
+  right: 1rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 4rem;
+  line-height: 1;
+  color: rgba(34, 211, 238, 0.25);
+}
+.quote-card p {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: #f1f5f9;
+  margin: 0 0 0.7rem;
+}
+.quote-card footer {
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+.quote-card footer b { color: #a5f3fc; font-weight: 700; }
+
+/* Education timeline rows — violet year badges */
+.edu-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  align-items: baseline;
+  padding: 0.85rem 0 0.85rem 0.9rem;
+  border-left: 3px solid rgba(167, 139, 250, 0.55);
+  margin-bottom: 0.6rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 8px 8px 0;
+  transition: transform 220ms cubic-bezier(.16,1,.3,1), background-color 220ms, border-color 220ms;
+}
+.edu-row:hover { transform: translateX(4px); background: rgba(255, 255, 255, 0.06); border-left-color: #a78bfa; }
+.edu-year {
+  color: #a78bfa;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.edu-role {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+/* Career timeline rows — cyan left edge for the data chapter */
+.career-list { list-style: none; margin-left: 0; }
+.career-list li {
+  padding: 0.7rem 0 0.7rem 0.9rem;
+  border-left: 3px solid rgba(34, 211, 238, 0.55);
+  margin-bottom: 0.55rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 8px 8px 0;
+  transition: transform 220ms cubic-bezier(.16,1,.3,1), background-color 220ms, border-color 220ms;
+}
+.career-list li:hover { transform: translateX(4px); background: rgba(255, 255, 255, 0.06); border-left-color: #22d3ee; }
+.career-list .career-date {
+  color: #e9b949;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* Leadership & community rows — gold left edge */
+.lead-list { list-style: none; margin-left: 0; }
+.lead-list li {
+  padding: 0.6rem 0 0.6rem 0.9rem;
+  border-left: 3px solid rgba(233, 185, 73, 0.55);
+  margin-bottom: 0.55rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 8px 8px 0;
+  transition: transform 220ms cubic-bezier(.16,1,.3,1), background-color 220ms, border-color 220ms;
+}
+.lead-list li:hover { transform: translateX(4px); background: rgba(255, 255, 255, 0.06); border-left-color: #e9b949; }
+.lead-list .lead-date {
+  color: #e9b949;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+/* Big pull-quote for the philosophy line */
+.pull-quote {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: #f1f5f9;
+  border-left: 3px solid #e9b949;
+  padding-left: 1.1rem;
+  margin: 2rem 0;
+}
+
+/* Native collapsible for the long leagues list */
+.league-details summary {
+  cursor: pointer;
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #e9b949;
+  border: 1px solid rgba(233, 185, 73, 0.35);
+  border-radius: 9999px;
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 0.75rem;
+  transition: background-color 180ms, border-color 180ms;
+  list-style: none;
+}
+.league-details summary::-webkit-details-marker { display: none; }
+.league-details summary:hover { background: rgba(233, 185, 73, 0.12); }
+.league-details[open ] summary { background: rgba(233, 185, 73, 0.12); }
+
+/* ============ PHOTOS (ROUND 4, brought alive in round 5) ============
+   Photo figures, strips and card images — glass frames, chapter-tinted
+   borders, captions in muted slate. Mobile-first: single column, grids
+   widen at the md breakpoint.
+   Round 5: slow Ken Burns drift once revealed, hover zoom + lift + a
+   gradient caption overlay that slides in, and a gentle parallax drift
+   on the strips (driven by the Layout scroll handler). */
+.photo-figure {
+  position: relative;
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  transition: transform 280ms cubic-bezier(.16,1,.3,1), border-color 280ms, box-shadow 280ms;
+  will-change: transform;
+}
+.photo-figure:hover {
+  transform: translateY(-5px) scale(1.012);
+  border-color: rgba(233, 185, 73, 0.35);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55), 0 0 32px rgba(233, 185, 73, 0.10);
+}
+.photo-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  scale: 1.02;
+  transition: transform 500ms cubic-bezier(.16,1,.3,1);
+  will-change: transform, scale;
+}
+/* Ken Burns drift — starts only once the figure has revealed, so images
+   don't burn frames off-screen. Uses the individual `scale`/`translate`
+   properties so the hover `transform` below composes with it instead of
+   fighting it. */
+.photo-figure.reveal-visible img {
+  animation: ken-burns 22s ease-in-out infinite alternate;
+}
+@keyframes ken-burns {
+  from { scale: 1.02; translate: 0 0; }
+  to { scale: 1.09; translate: -1.2% -1.5%; }
+}
+.photo-figure:hover img { transform: scale(1.05); }
+/* hover overlay — a soft gradient rising from the caption */
+.photo-figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(5, 8, 15, 0.55) 100%);
+  opacity: 0;
+  transition: opacity 300ms;
+  pointer-events: none;
+}
+.photo-figure:hover::after { opacity: 1; }
+.photo-figure figcaption {
+  position: relative;
+  z-index: 1;
+  padding: 0.65rem 0.9rem 0.8rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+  transition: transform 280ms cubic-bezier(.16,1,.3,1), color 280ms;
+}
+.photo-figure:hover figcaption { transform: translateY(-3px); color: #e2e8f0; }
+.photo-figure figcaption b { color: #fff; font-weight: 600; }
+.photo-strip {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  will-change: transform;
+}
+@media (min-width: 768px) {
+  .photo-strip { grid-template-columns: repeat(3, 1fr); }
+  .photo-strip.two { grid-template-columns: repeat(2, 1fr); }
+}
+/* Card-top images on the Projects page */
+.card-img {
+  display: block;
+  width: calc(100% + 3rem);
+  margin: -1.5rem -1.5rem 0;
+  height: 180px;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px 14px 0 0;
+  transition: transform 500ms cubic-bezier(.16,1,.3,1);
+}
+.project-card:hover .card-img { transform: scale(1.05); }
+.project-card:has(.card-img) { padding-top: 0; overflow: hidden; }
+.project-card:has(.card-img) .card-tag { margin-top: 1.25rem; }
+/* About page — headshot beside the intro */
+.about-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+@media (min-width: 768px) {
+  .about-hero { flex-direction: row; gap: 2rem; }
+  .about-hero .about-intro { flex: 1; }
+}
+.headshot {
+  width: 220px;
+  max-width: 70vw;
+  flex-shrink: 0;
+  border-radius: 14px;
+  border: 2px solid rgba(233, 185, 73, 0.5);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 42px rgba(233, 185, 73, 0.08);
+  animation: headshot-glow 5s ease-in-out infinite;
+  transition: transform 280ms cubic-bezier(.16,1,.3,1);
+}
+.headshot:hover { transform: translateY(-4px) scale(1.02); }
+@keyframes headshot-glow {
+  0%, 100% { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 32px rgba(233, 185, 73, 0.08); }
+  50% { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 56px rgba(233, 185, 73, 0.22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-figure, .photo-figure:hover { transform: none; transition: none; }
+  .photo-figure img, .photo-figure.reveal-visible img { animation: none; scale: 1; }
+  .photo-figure:hover img { transform: none; }
+  .photo-figure::after { display: none; }
+  .headshot { animation: none; }
+  .card-pop::before { animation: none; }
+}
+
+/* Gentle float for the hero intro card on wide screens */
+@media (min-width: 768px) {
+  .hero-lift { animation: hero-float 7s ease-in-out infinite; }
+  @keyframes hero-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+/* ============ SECTION-AWARE BACKGROUND GLOW ============
+   Two full-screen layers cross-fade (opacity only — background itself
+   is never transitioned) as the visitor scrolls between chapters.
+   Sits above the darkening overlay (z-5) and below content (z-10),
+   so the tint is visible but never touches the text. */
+.chapter-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.glow-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  will-change: opacity;
+}
+.glow-layer.on { opacity: 1; }
+
+/* Respect reduced motion — everything still, everything visible */
+@media (prefers-reduced-motion: reduce) {
+  .background-animated { animation: none; }
+  .ticker-track { animation: none; }
+  .live-dot { animation: none; }
+  .hero-lift { animation: none; }
+  .glow-layer { transition: none; }
+  .chapter-glow { transform: none !important; }
+  .photo-strip { transform: none !important; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .project-card, .chip, .skill-chip, a.chip { transition: none; }
+  .project-card:hover, .project-card:focus-within { transform: none; }
+  .btn-glow, .btn-glow:hover { transform: none; }
+  .card-pop::before { animation: none; }
+  .headshot { animation: none; }
 }

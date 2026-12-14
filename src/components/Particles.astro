@@ -1,34 +1,292 @@
 ---
-/* Small client-only particles overlay using CDN ESM to avoid SSR import issues */
+/* Interactive background particle field — vanilla canvas, no dependencies.
+   · Pointer/touch reactive: particles drift away from the pointer; a tap or
+     click sends a soft ripple that pushes particles outward as it passes.
+   · Touch colour flares (round 5): every tap — and a slow drag — bursts a
+     soft radial flare of the active chapter's accent colour, plus a spray
+     of coloured sparks that fly out and fade over ~1s. Capped at 3 flares
+     so it stays delightful, never noisy.
+   · Chapter-tinted: particle/link/flare colour eases toward the active
+     chapter accent (read from document.body.dataset.chapter, set by the
+     glow script).
+   · Denser, visibly flowing field: roughly twice the particles, a slow
+     drifting current and stronger links, so the background feels alive.
+     Counts stay capped on small screens, rAF-throttled, paused when the
+     tab is hidden, static single frame on reduced motion. */
 ---
-<div id="tsparticles" class="pointer-events-none fixed inset-0 z-0"></div>
+<canvas id="bg-particles" class="pointer-events-none fixed inset-0 z-0" aria-hidden="true"></canvas>
 
 <script is:inline>
-  (async () => {
+  (function () {
     if (typeof window === 'undefined') return;
-    // load tsParticles via CDN ESM (keeps repo deps minimal)
-    try {
-      const { tsParticles } = await import('https://cdn.jsdelivr.net/npm/tsparticles-engine@^3.0.0/+esm');
-      const { loadFull } = await import('https://cdn.jsdelivr.net/npm/tsparticles@^3.0.0/+esm');
-      await loadFull(tsParticles);
+    var canvas = document.getElementById('bg-particles');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
 
-      tsParticles.load('tsparticles', {
-        fullScreen: { enable: false },
-        particles: {
-          number: { value: 28, density: { enable: true, area: 800 } },
-          color: { value: '#06b6d4' },
-          opacity: { value: 0.08 },
-          size: { value: { min: 1, max: 3 } },
-          links: { enable: true, distance: 130, color: '#06b6d4', opacity: 0.05 },
-          move: { enable: true, speed: 0.5, outModes: 'out' }
-        },
-        detectRetina: true,
-        fpsLimit: 60,
-        background: {}
-      });
-    } catch (e) {
-      // silent fail on older browsers or blocked CDN
-      console.warn('tsparticles failed to load', e);
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, particles = [], ripples = [], flares = [], sparks = [], frame = 0;
+    var pointer = { x: -9999, y: -9999, active: false };
+    var LINK_DIST = 150, REPEL_RADIUS = 130;
+    var MAX_FLARES = 3, MAX_SPARKS = 42;
+
+    /* Colour flares: a soft radial burst + a spray of sparks in the
+       active chapter colour. Life is ~1s (60 frames at 60fps). */
+    function spawnFlare(x, y, big) {
+      var t = tintTarget();
+      var rgb = [t[0], t[1], t[2]];
+      flares.push({ x: x, y: y, age: 0, life: big ? 60 : 45, maxR: big ? 200 : 130, rgb: rgb });
+      if (flares.length > MAX_FLARES) flares.shift();
+      var count = big ? 14 : 8;
+      for (var s = 0; s < count; s++) {
+        var ang = Math.random() * Math.PI * 2;
+        var speed = 1.2 + Math.random() * (big ? 3.4 : 2.2);
+        sparks.push({
+          x: x, y: y,
+          vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed,
+          r: 1 + Math.random() * 1.6,
+          age: 0, life: 38 + Math.random() * 22,
+          rgb: rgb,
+          /* every third spark is a warm white-gold glint for sparkle */
+          glint: s % 3 === 0
+        });
+      }
+      if (sparks.length > MAX_SPARKS) sparks.splice(0, sparks.length - MAX_SPARKS);
+    }
+
+    var CHAPTER_RGB = {
+      data: [34, 211, 238],
+      edu: [167, 139, 250],
+      cricket: [233, 185, 73],
+      agency: [251, 113, 133],
+      lens: [251, 146, 60],
+      entertainment: [251, 113, 133]
+    };
+    var tint = { r: 34, g: 211, b: 238 }; /* current colour, lerped each frame */
+
+    function countFor() {
+      var area = W * H;
+      var n = Math.floor(area / 12000);
+      if (W < 640) n = Math.min(n, 70);      /* small screens: cap hard */
+      return Math.max(36, Math.min(n, 180)); /* desktop cap */
+    }
+
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      build();
+    }
+
+    function build() {
+      var n = countFor();
+      particles = [];
+      for (var i = 0; i < n; i++) {
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
+          r: 1.2 + Math.random() * 1.8,
+          a: 0.3 + Math.random() * 0.5
+        });
+      }
+    }
+
+    function tintTarget() {
+      var ch = document.body.getAttribute('data-chapter');
+      return CHAPTER_RGB[ch] || CHAPTER_RGB.data;
+    }
+
+    function step() {
+      frame++;
+      /* ease particle tint toward the active chapter colour */
+      var t = tintTarget();
+      tint.r += (t[0] - tint.r) * 0.02;
+      tint.g += (t[1] - tint.g) * 0.02;
+      tint.b += (t[2] - tint.b) * 0.02;
+      var rgb = Math.round(tint.r) + ',' + Math.round(tint.g) + ',' + Math.round(tint.b);
+
+      ctx.clearRect(0, 0, W, H);
+
+      /* colour flares: soft radial bursts of chapter light, fading ~1s */
+      for (var fi = flares.length - 1; fi >= 0; fi--) {
+        var fl = flares[fi];
+        fl.age++;
+        var fp = fl.age / fl.life;
+        if (fp >= 1) { flares.splice(fi, 1); continue; }
+        var fr = fl.maxR * (0.25 + 0.75 * fp);
+        var fa = (1 - fp) * 0.55;
+        var grad = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, fr);
+        grad.addColorStop(0, 'rgba(' + fl.rgb[0] + ',' + fl.rgb[1] + ',' + fl.rgb[2] + ',' + fa.toFixed(3) + ')');
+        grad.addColorStop(0.45, 'rgba(' + fl.rgb[0] + ',' + fl.rgb[1] + ',' + fl.rgb[2] + ',' + (fa * 0.35).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(' + fl.rgb[0] + ',' + fl.rgb[1] + ',' + fl.rgb[2] + ',0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(fl.x, fl.y, fr, 0, Math.PI * 2);
+        ctx.fill();
+        /* bright core that pops, then dies fast */
+        if (fp < 0.35) {
+          var core = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, fr * 0.3);
+          core.addColorStop(0, 'rgba(255,255,255,' + ((1 - fp / 0.35) * 0.5).toFixed(3) + ')');
+          core.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = core;
+          ctx.beginPath();
+          ctx.arc(fl.x, fl.y, fr * 0.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      /* ripples: expanding rings from taps/clicks */
+      for (var ri = ripples.length - 1; ri >= 0; ri--) {
+        var rip = ripples[ri];
+        rip.r += 7;
+        rip.alpha *= 0.94;
+        if (rip.r > rip.max || rip.alpha < 0.02) { ripples.splice(ri, 1); continue; }
+        ctx.beginPath();
+        ctx.arc(rip.x, rip.y, rip.r, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(' + rgb + ',' + (rip.alpha * 0.25).toFixed(3) + ')';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+
+        /* gentle repel from the pointer */
+        if (pointer.active) {
+          var dx = p.x - pointer.x, dy = p.y - pointer.y;
+          var d2 = dx * dx + dy * dy;
+          if (d2 < REPEL_RADIUS * REPEL_RADIUS && d2 > 0.01) {
+            var d = Math.sqrt(d2);
+            var f = (1 - d / REPEL_RADIUS) * 0.55;
+            p.vx += (dx / d) * f;
+            p.vy += (dy / d) * f;
+          }
+        }
+
+        /* ripple push: particles in the passing band get shoved outward */
+        for (var rj = 0; rj < ripples.length; rj++) {
+          var rp = ripples[rj];
+          var rdx = p.x - rp.x, rdy = p.y - rp.y;
+          var rd = Math.sqrt(rdx * rdx + rdy * rdy);
+          var band = Math.abs(rd - rp.r);
+          if (band < 42 && rd > 0.01) {
+            var push = (1 - band / 42) * 1.4 * rp.alpha;
+            p.vx += (rdx / rd) * push;
+            p.vy += (rdy / rd) * push;
+          }
+        }
+
+        /* slow flowing current, then drift, damp, wrap */
+        p.vx += Math.sin((p.y + frame * 0.6) * 0.002) * 0.012;
+        p.vy += Math.cos((p.x + frame * 0.6) * 0.002) * 0.012;
+        p.vx *= 0.99; p.vy *= 0.99;
+        if (Math.abs(p.vx) < 0.08) p.vx += (Math.random() - 0.5) * 0.03;
+        if (Math.abs(p.vy) < 0.08) p.vy += (Math.random() - 0.5) * 0.03;
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+        if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + rgb + ',' + p.a.toFixed(2) + ')';
+        ctx.fill();
+      }
+
+      /* sparks: coloured embers from flares, flying out and fading */
+      for (var si = sparks.length - 1; si >= 0; si--) {
+        var sp = sparks[si];
+        sp.age++;
+        var spP = sp.age / sp.life;
+        if (spP >= 1) { sparks.splice(si, 1); continue; }
+        sp.vx *= 0.96; sp.vy *= 0.96;
+        sp.x += sp.vx; sp.y += sp.vy;
+        var sa = (1 - spP) * 0.9;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fillStyle = sp.glint
+          ? 'rgba(255,244,214,' + sa.toFixed(3) + ')'
+          : 'rgba(' + sp.rgb[0] + ',' + sp.rgb[1] + ',' + sp.rgb[2] + ',' + sa.toFixed(3) + ')';
+        ctx.fill();
+      }
+
+      /* links between near neighbours — stronger now, so the web reads */
+      for (var a = 0; a < particles.length; a++) {
+        for (var b = a + 1; b < particles.length; b++) {
+          var pa = particles[a], pb = particles[b];
+          var ldx = pa.x - pb.x, ldy = pa.y - pb.y;
+          var ld2 = ldx * ldx + ldy * ldy;
+          if (ld2 < LINK_DIST * LINK_DIST) {
+            var alpha = (1 - Math.sqrt(ld2) / LINK_DIST) * 0.12;
+            ctx.beginPath();
+            ctx.moveTo(pa.x, pa.y);
+            ctx.lineTo(pb.x, pb.y);
+            ctx.strokeStyle = 'rgba(' + rgb + ',' + alpha.toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    var raf = 0, running = false;
+    function loop() {
+      if (!running) return;
+      step();
+      raf = requestAnimationFrame(loop);
+    }
+    function start() {
+      if (running) return;
+      running = true;
+      raf = requestAnimationFrame(loop);
+    }
+    function stop() {
+      running = false;
+      if (raf) cancelAnimationFrame(raf);
+    }
+
+    /* pointer + touch (Pointer Events cover mouse, pen and touch) */
+    var lastDragFlare = 0;
+    window.addEventListener('pointermove', function (e) {
+      pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+      /* drag = trailing mini-flares, throttled so it stays smooth */
+      if (e.buttons && e.buttons > 0) {
+        var now = performance.now();
+        if (now - lastDragFlare > 110) {
+          lastDragFlare = now;
+          spawnFlare(e.clientX, e.clientY, false);
+        }
+      }
+    }, { passive: true });
+    window.addEventListener('pointerleave', function () { pointer.active = false; });
+    window.addEventListener('pointerdown', function (e) {
+      pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+      ripples.push({ x: e.clientX, y: e.clientY, r: 0, max: 280, alpha: 1 });
+      if (ripples.length > 3) ripples.shift();
+      spawnFlare(e.clientX, e.clientY, true);
+    }, { passive: true });
+    window.addEventListener('blur', function () { pointer.active = false; });
+
+    var resizeTimer = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 200);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop();
+      else if (!reduced) start();
+    });
+
+    resize();
+    if (reduced) {
+      step(); /* one static frame, no motion */
+    } else {
+      start();
     }
   })();
 </script>

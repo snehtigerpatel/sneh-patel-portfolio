@@ -1,43 +1,246 @@
 ---
 import Layout from '../components/Layout.astro';
 import TypedHero from '../components/TypedHero.astro';
-const projects = [
-  { title: 'Project One', description: 'Short description of project one', url: '#' },
-  { title: 'Project Two', description: 'Short description of project two', url: '#' }
+import Scoreboard from '../components/Scoreboard.astro';
+import Ticker from '../components/Ticker.astro';
+const dataCard = {
+  tag: 'Data Engineering · Python', tagClass: 'tag-data', cardClass: 'card-data',
+  title: 'ENTD — Encrypted Network Traffic Detection',
+  description: 'A Python 3 program that analyses packet captures to distinguish benign from malicious traffic over port 443 (SSL/TLS). Built Sep 2017–Jun 2018.',
+  url: 'https://github.com/snehtigerpatel/'
+};
+const gameCards = [
+  { tag: 'Founder & Manager', tagClass: 'tag-cricket', cardClass: 'card-cricket', pop: true, title: 'Philadelphia Warhawks — SBYT Youth Cricket Tournament', description: 'Founder and manager of the Philadelphia Warhawks. SBYT 2026 brought 83 teams, 844 players and 129 matches across 9 states. Season 3 comes to New Jersey, March–April 2027, building toward 100 teams.', url: 'https://www.instagram.com/philadelphiawarhawks/' },
+  { tag: 'Founder & President', tagClass: 'tag-cricket', cardClass: 'card-cricket', title: 'Bensalem Premier League', description: 'Founder and President of the Bensalem Premier League since February 2016.', url: 'https://www.cricclubs.com/BPLPA' },
+  { tag: 'Cricket Talent Agency', tagClass: 'tag-cricket', cardClass: 'card-cricket', pop: true, title: 'Cricketera — @officialcricketera', description: 'Cricket talent agency connecting players to leagues worldwide. Player and partner inquiries by DM.', url: 'https://www.instagram.com/officialcricketera/' },
+  { tag: 'The Manager’s View', tagClass: 'tag-cricket', cardClass: 'card-cricket', title: 'Cricket, up close — @snehtigerpatel', description: 'The manager’s view: reels, indoor cricket and life around the game.', url: 'https://www.instagram.com/snehtigerpatel/' }
 ];
-const posts = [{ title: 'Welcome — Starter post', url: '#', date: '2025-12-29' }];
+const stageCard = { tag: 'Live Entertainment & Experiences', tagClass: 'tag-agency', cardClass: 'card-agency', pop: true, title: 'Warhawks Entertainment — @warhawksentertainment', description: 'Live entertainment and experiences — Indian × American culture, comedy and concerts. Based in PA, NJ and NY. First event: Kishor Kaka, June 2026. Next event in the works — potential artists to be announced.', url: 'https://www.instagram.com/warhawksentertainment/' };
+const agencyCard = { tag: 'Founder & Lead Strategist', tagClass: 'tag-agency', cardClass: 'card-agency', title: 'SPSM Marketing — Social Media Management', description: 'Founder of SPSM Marketing — social media campaigns and brand strategy for cricket leagues and clubs.', url: 'https://www.instagram.com/spsmmarketing/' };
+const lensCard = { tag: 'Photographer', tagClass: 'tag-lens', cardClass: 'card-lens', title: 'Photography — @photographs.by.sneh', description: 'Portraits and tournament moments from the game — players, academies and the bits between overs.', url: 'https://www.instagram.com/photographs.by.sneh/' };
+const posts = [{ title: 'SBYT Season 3 is coming — March–April 2027', url: '/blog/2026-12-14-sbyt-season-3', date: '2026-12-14' }];
 ---
-<Layout title="Sneh Patel — Portfolio" description="Portfolio of Sneh Patel">
-  <section id="home" class="container py-24 reveal">
+<Layout title="Sneh Patel — Portfolio" description="Portfolio of Sneh Patel — Strategic Data Engineering Leader at JPMorganChase, MBA, cricket manager and photographer">
+  <!-- HERO — data engineering leads -->
+  <section id="home" class="container pt-16 pb-10 md:pt-24">
+    <p class="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-slate-300 reveal" data-delay="0">
+      <span class="live-dot" aria-hidden="true"></span>&nbsp; Strategic Data Engineering Leader · JPMorganChase
+    </p>
     <div class="max-w-2xl">
-      <h1 class="text-5xl font-bold leading-tight mb-4">Hi, I’m Sneh Patel.</h1>
-      <p class="text-xl text-slate-200 mb-6">
-        <TypedHero strings={['I build web things.', 'I design web products.', 'I create experiences.']} />
+      <h1 class="display-title text-5xl md:text-6xl font-bold leading-tight mb-4 reveal" data-delay="90">Hi, I’m <span class="grad-text">Sneh Patel.</span></h1>
+      <p class="text-xl text-slate-200 mb-6 reveal" data-delay="180">
+        <TypedHero strings={['I build data pipelines at JPMorganChase.', 'I turn raw data into decisions.', 'I run youth cricket tournaments.', 'I photograph the game I love.', 'I build brands that get noticed.']} />
       </p>
-      <div class="flex gap-3">
-        <a href="#projects" class="px-5 py-3 bg-accent text-slate-900 rounded-lg font-medium transition-transform transform hover:-translate-y-1">Projects</a>
-        <a href="#contact" class="px-5 py-3 border border-slate-600 rounded-lg text-slate-200 hover:bg-slate-800">Contact</a>
+      <p class="text-slate-300 mb-8 reveal" data-delay="270">Strategic Data Engineering Leader at JPMorganChase, MBA from Drexel — I build the pipelines and platforms that turn raw data into decisions. Off the clock, I run the Philadelphia Warhawks and the SBYT youth tournament, build brands at SPSM Marketing, and photograph the game I love.</p>
+      <div class="flex flex-wrap gap-3 reveal" data-delay="360">
+        <a href="#work" class="btn-glow px-5 py-3 rounded-lg font-medium">See the work</a>
+        <a href="/contact" class="px-5 py-3 border border-slate-600 rounded-lg text-slate-200 hover:bg-slate-800">Say hello</a>
       </div>
     </div>
   </section>
 
-  <section id="projects" class="container py-20">
-    <h2 class="text-2xl font-semibold mb-6 reveal">Projects</h2>
+  <!-- CHAPTER 01 · THE WORK — data engineering -->
+  <section id="work" data-chapter="data" class="container py-16">
+    <span class="kicker kicker-data reveal">Chapter 01 · The Work</span>
+    <div class="chapter-rule chapter-rule-data reveal"></div>
+    <h2 class="display-title h-grad h-grad-data text-3xl md:text-4xl font-bold mb-3 reveal">Data Engineering, by Day</h2>
+    <p class="text-slate-300 mb-6 max-w-2xl reveal">By day I build high-performance, scalable ETL pipelines and real-time data processing — and optimise system performance across massive datasets. The stack I work in every day:</p>
+    <p class="mb-8 reveal">
+      <span class="skill-chip">AWS</span><span class="skill-chip">MinIO</span><span class="skill-chip">Apache Spark (Scala)</span><span class="skill-chip">Python</span><span class="skill-chip">Unix</span><span class="skill-chip">SQL</span><span class="skill-chip">Databricks</span><span class="skill-chip">ETL Pipelines</span><span class="skill-chip">Real-Time Processing</span>
+    </p>
+    <div class="grid md:grid-cols-2 gap-6 mb-6">
+      <article class="project-card card-data bg-card border rounded-lg p-6 reveal">
+        <span class="card-tag tag-data">{dataCard.tag}</span>
+        <h3 class="font-semibold text-lg text-white mt-3">{dataCard.title}</h3>
+        <p class="text-slate-300 mt-2">{dataCard.description}</p>
+        <div class="mt-4">
+          <a class="text-accent hover:underline" href={dataCard.url}>View on GitHub <span class="card-arrow">→</span></a>
+        </div>
+      </article>
+      <blockquote class="quote-card reveal">
+        <p>“…strong technical capability and an excellent team-first mindset… I would confidently recommend Sneh Patel as a strong team player and a reliable engineer.”</p>
+        <footer>— <b>Sreekanth Rama</b> · LinkedIn recommendation</footer>
+      </blockquote>
+    </div>
+    <h3 class="display-title text-xl font-bold mt-10 mb-3 reveal">Career So Far</h3>
+    <ul class="career-list reveal">
+      <li><strong class="text-white">JPMorganChase</strong> — Senior Software Engineer <span class="career-date">Present</span></li>
+      <li><strong class="text-white">Comcast</strong> — Engineer II <span class="career-date">Mar 2022 – Dec 2025</span></li>
+      <li><strong class="text-white">Comcast</strong> — Engineer I <span class="career-date">Oct 2018 – Mar 2022</span></li>
+      <li><strong class="text-white">Chubb</strong> — Global Information Security Analyst <span class="career-date">While at Drexel</span></li>
+      <li><strong class="text-white">Bayada</strong> — Desktop Support Analyst <span class="career-date">While at Drexel</span></li>
+    </ul>
+    <p class="reveal"><a class="text-accent font-medium hover:underline" href="/about">More about the work →</a></p>
+  </section>
+
+  <!-- CHAPTER 02 · THE EDUCATION -->
+  <section id="education" data-chapter="edu" class="container py-16">
+    <span class="kicker kicker-edu reveal">Chapter 02 · The Education</span>
+    <div class="chapter-rule chapter-rule-edu reveal"></div>
+    <h2 class="display-title h-grad h-grad-edu text-3xl md:text-4xl font-bold mb-3 reveal">The Education</h2>
+    <p class="text-slate-300 mb-6 max-w-2xl reveal">The foundation under the work — engineering first, then the MBA that turned a builder into a leader.</p>
+    <div class="max-w-2xl reveal">
+      <div class="edu-row">
+        <span class="edu-year">2019–2021</span>
+        <span><strong class="text-white">Master of Business Administration (MBA) — Drexel University</strong> <span class="edu-role">· Entrepreneurship and Innovative Management · President, Drexel Cricket Club</span></span>
+      </div>
+      <div class="edu-row">
+        <span class="edu-year">2013–2018</span>
+        <span><strong class="text-white">Bachelor of Science in Computer Engineering — Drexel University</strong> <span class="edu-role">· Minor in Electrical Engineering</span></span>
+      </div>
+    </div>
+    <p class="mt-6 reveal">
+      <span class="cert-chip">Python Certificate — OpenEDG Python Institute · Feb 2024</span><span class="cert-chip">Introduction to Amazon Web Services — Udemy · Aug 2018</span>
+    </p>
+  </section>
+
+  <!-- CHAPTER 03 · THE GAME — cricket (scoreboard + ticker live here now) -->
+  <section id="game" data-chapter="cricket" class="container py-16">
+    <span class="kicker kicker-cricket reveal">Chapter 03 · The Game</span>
+    <div class="chapter-rule chapter-rule-cricket reveal"></div>
+    <h2 class="display-title h-grad h-grad-cricket text-3xl md:text-4xl font-bold mb-3 reveal">Cricket, Management &amp; Coaching</h2>
+    <p class="text-slate-300 mb-8 max-w-2xl reveal">The love that never left the building. I run the Philadelphia Warhawks and the SBYT youth tournament — one of the biggest youth tournaments in the USA.</p>
+    <div class="reveal">
+      <Scoreboard />
+    </div>
+    <div class="photo-strip mt-8">
+      <figure class="photo-figure reveal" data-delay="0">
+        <img src="/photos/samp-army-abu-dhabi-t10-2024.jpg" alt="Samp Army team photo at Zayed Cricket Stadium, Abu Dhabi T10 2024" loading="lazy" />
+        <figcaption><b>Samp Army — Abu Dhabi T10, 2024.</b> Representative and manager for the franchise, alongside Faf du Plessis, Imad Wasim, Lance Klusener and Trevor Penney.</figcaption>
+      </figure>
+      <figure class="photo-figure reveal" data-delay="90">
+        <img src="/photos/sbyt-2026-final-teams.jpg" alt="The two SBYT 2026 finalist teams with the trophy on the outfield" loading="lazy" />
+        <figcaption><b>SBYT 2026 — the finalists.</b> 83 teams, 844 players and 129 matches across 9 states.</figcaption>
+      </figure>
+      <figure class="photo-figure reveal" data-delay="180">
+        <img src="/photos/sbyt-2026-champions-banner.jpg" alt="SBYT 2026 indoor champions posing with the Warhawks Champions banner and trophy" loading="lazy" />
+        <figcaption><b>SBYT 2026 — champions.</b> The indoor champions with the Warhawks banner and trophy.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Ticker />
+
+  <section class="container py-14">
     <div class="grid md:grid-cols-2 gap-6">
-      {projects.map(p => (
-        <article class="bg-card border rounded-lg p-6 reveal">
-          <h3 class="font-semibold text-lg text-white">{p.title}</h3>
+      {gameCards.map(p => (
+        <article class:list={['project-card', 'card-cricket', 'bg-card', 'border', 'rounded-lg', 'p-6', 'reveal', { 'card-pop': p.pop }]}>
+          <span class="card-tag tag-cricket">{p.tag}</span>
+          <h3 class="font-semibold text-lg text-white mt-3">{p.title}</h3>
           <p class="text-slate-300 mt-2">{p.description}</p>
           <div class="mt-4">
-            <a class="text-accent hover:underline" href={p.url}>View project →</a>
+            <a class="text-accent hover:underline" href={p.url}>View project <span class="card-arrow">→</span></a>
           </div>
         </article>
       ))}
     </div>
   </section>
 
-  <section id="blog" class="container py-20">
-    <h2 class="text-2xl font-semibold mb-6 reveal">Blog</h2>
+  <!-- CHAPTER 04 · THE STAGE -->
+  <section id="stage" data-chapter="entertainment" class="container py-16">
+    <span class="kicker kicker-agency reveal">Chapter 04 · The Stage</span>
+    <div class="chapter-rule chapter-rule-agency reveal"></div>
+    <h2 class="display-title h-grad h-grad-agency text-3xl md:text-4xl font-bold mb-3 reveal">Warhawks Entertainment</h2>
+    <p class="text-slate-300 mb-8 max-w-2xl reveal">Live entertainment under the Warhawks name — the same community, a different stage.</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      <article class="project-card card-agency card-pop bg-card border rounded-lg p-6 reveal">
+        <span class="card-tag tag-agency">{stageCard.tag}</span>
+        <h3 class="font-semibold text-lg text-white mt-3">{stageCard.title}</h3>
+        <p class="text-slate-300 mt-2">{stageCard.description}</p>
+        <div class="mt-4">
+          <a class="text-accent hover:underline" href={stageCard.url}>View project <span class="card-arrow">→</span></a>
+        </div>
+      </article>
+    </div>
+    <div class="photo-strip mt-6">
+      <figure class="photo-figure reveal" data-delay="0">
+        <img src="/photos/kishor-kaka-stage.jpg" alt="The Warhawks Entertainment team on stage at Comedy Night with Kishor Kaka and RJ Harshil" loading="lazy" />
+        <figcaption><b>Comedy Night with Kishor Kaka &amp; RJ Harshil.</b> The first Warhawks Entertainment event, June 2026.</figcaption>
+      </figure>
+      <figure class="photo-figure reveal" data-delay="90">
+        <img src="/photos/kishor-kaka-indoor-selfie.jpg" alt="Group selfie indoors after the Kishor Kaka comedy night" loading="lazy" />
+        <figcaption><b>After the show.</b> The crew together indoors, June 2026.</figcaption>
+      </figure>
+      <figure class="photo-figure reveal" data-delay="180">
+        <img src="/photos/kishor-kaka-street-selfie.jpg" alt="Group selfie on the street at night after the Kishor Kaka comedy night" loading="lazy" />
+        <figcaption><b>Night out after the show.</b> June 2026.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CHAPTER 05 · THE AGENCY -->
+  <section id="agency" data-chapter="agency" class="container py-16">
+    <span class="kicker kicker-agency reveal">Chapter 05 · The Agency</span>
+    <div class="chapter-rule chapter-rule-agency reveal"></div>
+    <h2 class="display-title h-grad h-grad-agency text-3xl md:text-4xl font-bold mb-3 reveal">SPSM Marketing</h2>
+    <p class="text-slate-300 mb-8 max-w-2xl reveal">The creative front — brand identities, social media campaigns and content strategies for cricket leagues, local businesses and independent creators.</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      <article class="project-card card-agency bg-card border rounded-lg p-6 reveal">
+        <span class="card-tag tag-agency">{agencyCard.tag}</span>
+        <h3 class="font-semibold text-lg text-white mt-3">{agencyCard.title}</h3>
+        <p class="text-slate-300 mt-2">{agencyCard.description}</p>
+        <div class="mt-4">
+          <a class="text-accent hover:underline" href={agencyCard.url}>View project <span class="card-arrow">→</span></a>
+        </div>
+      </article>
+      <div class="bg-card border rounded-lg p-6 reveal">
+        <p class="text-slate-300 mb-3"><strong class="text-white">Clients include:</strong></p>
+        <ul class="gig-list text-slate-300">
+          <li><strong class="text-white">Manhattan Yorkers</strong> — Instagram management · <span class="gig-year">Past 2 years</span></li>
+          <li><strong class="text-white">Wolverines Cricket Club</strong> · <span class="gig-year">2025</span></li>
+          <li><strong class="text-white">Philadelphia Warhawks</strong> — entirely · <span class="gig-year">Since inception</span></li>
+          <li><strong class="text-white">Millennium Cricket Leagues</strong> · <span class="gig-year">Past 2 years</span></li>
+          <li><strong class="text-white">And more</strong></li>
+        </ul>
+        <p class="mt-4"><a class="text-accent font-medium hover:underline" href="/about">See the full client list →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 06 · THE LENS -->
+  <section id="lens" data-chapter="lens" class="container py-16">
+    <span class="kicker kicker-lens reveal">Chapter 06 · The Lens</span>
+    <div class="chapter-rule chapter-rule-lens reveal"></div>
+    <h2 class="display-title h-grad h-grad-lens text-3xl md:text-4xl font-bold mb-3 reveal">Photography</h2>
+    <p class="text-slate-300 mb-8 max-w-2xl reveal">A hobby that turned into a side hustle — finding the magnificent in the mundane, one frame at a time. Drone photography included.</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      <article class="project-card card-lens bg-card border rounded-lg p-6 reveal">
+        <span class="card-tag tag-lens">{lensCard.tag}</span>
+        <h3 class="font-semibold text-lg text-white mt-3">{lensCard.title}</h3>
+        <p class="text-slate-300 mt-2">{lensCard.description}</p>
+        <div class="mt-4">
+          <a class="text-accent hover:underline" href={lensCard.url}>View project <span class="card-arrow">→</span></a>
+        </div>
+      </article>
+      <div class="bg-card border rounded-lg p-6 reveal">
+        <p class="text-slate-300">Portraits and tournament moments from the game — players, academies and the bits between overs. A 31-portrait studio series ran through December 2026 into January 2027.</p>
+        <p class="mt-4"><a class="text-accent font-medium hover:underline" href="/projects">All projects →</a></p>
+      </div>
+    </div>
+    <div class="photo-strip two mt-6">
+      <figure class="photo-figure reveal" data-delay="0">
+        <img src="/photos/bridge-night-dark.jpg" alt="The Benjamin Franklin Bridge lit up at night, photographed by Sneh Patel" loading="lazy" />
+        <figcaption><b>Ben Franklin Bridge, at night.</b> One of the night series from @photographs.by.sneh.</figcaption>
+      </figure>
+      <figure class="photo-figure reveal" data-delay="90">
+        <img src="/photos/bridge-night-dusk.jpg" alt="The Benjamin Franklin Bridge at dusk under a cloudy sky, photographed by Sneh Patel" loading="lazy" />
+        <figcaption><b>Ben Franklin Bridge, at dusk.</b> Same bridge, different light.</figcaption>
+      </figure>
+      <figure class="photo-figure reveal" data-delay="180">
+        <img src="/photos/throwback-sunset-boat.jpg" alt="Sneh Patel with a fellow cricketer on a boat at sunset" loading="lazy" />
+        <figcaption><b>Cricket takes you places.</b> On the boat at sunset with a fellow cricketer.</figcaption>
+      </figure>
+      <figure class="photo-figure reveal" data-delay="270">
+        <img src="/photos/throwback-field-shot.jpg" alt="Sneh Patel on the field with a fellow cricketer in Samp Army colours" loading="lazy" />
+        <figcaption><b>On the field.</b> With a fellow cricketer in Samp Army colours.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="blog" class="container py-16">
+    <span class="kicker kicker-cricket reveal">From the Commentary Box</span>
+    <h2 class="display-title h-grad h-grad-cricket text-3xl md:text-4xl font-bold mb-3 reveal">Notes from the Boundary</h2>
+    <p class="text-slate-300 mb-8 reveal">Occasional notes from the tournament, the dugout and the edit desk.</p>
     <ul class="space-y-4">
       {posts.map(p => (
         <li class="reveal">
@@ -48,8 +251,9 @@ const posts = [{ title: 'Welcome — Starter post', url: '#', date: '2025-12-29'
     </ul>
   </section>
 
-  <section id="contact" class="container py-20">
-    <h2 class="text-2xl font-semibold mb-6 reveal">Contact</h2>
-    <p class="text-slate-300 reveal">Want to work together? Email me at <strong>spsmmarketing@gmail.com</strong>.</p>
+  <section id="contact" class="container py-16">
+    <span class="kicker kicker-data reveal">Your Turn</span>
+    <h2 class="display-title h-grad h-grad-data text-3xl md:text-4xl font-bold mb-3 reveal">Got Something Worth Building?</h2>
+    <p class="text-slate-300 reveal">A pipeline to build, a tournament to run, a brand to grow, or a match worth photographing? <a class="text-accent hover:underline" href="/contact">Send me a message</a> — I’ll get back to you.</p>
   </section>
 </Layout>

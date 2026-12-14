@@ -2,6 +2,16 @@
 import '../styles/global.css';
 import Particles from './Particles.astro';
 const { title = 'Sneh Patel', description = 'Portfolio' } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contact', label: 'Contact' },
+];
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
 ---
 <!doctype html>
 <html lang="en">
@@ -16,19 +26,23 @@ const { title = 'Sneh Patel', description = 'Portfolio' } = Astro.props;
     <!-- Particles run in browser; z-index:0 -->
     <Particles />
 
-    <header class="bg-transparent sticky top-0 z-30">
+    <!-- Section-aware glow: two layers cross-fade as chapters scroll by -->
+    <div class="chapter-glow" aria-hidden="true">
+      <div class="glow-layer" id="glow-a"></div>
+      <div class="glow-layer" id="glow-b"></div>
+    </div>
+
+    <header class="site-header bg-transparent sticky top-0 z-30">
       <div class="container flex items-center justify-between h-16">
-        <a href="#home" class="flex items-center gap-3 logo-wrap">
-          <!-- Add your logo file to public/logo.png (or logo.svg) -->
+        <a href="/" class="flex items-center gap-3 logo-wrap">
           <img src="/logo.png" alt="Logo" class="logo" />
           <span class="font-semibold tracking-tight">Sneh Patel</span>
         </a>
 
         <nav class="space-x-4 text-sm">
-          <a href="#home" class="nav-link">Home</a>
-          <a href="#projects" class="nav-link">Projects</a>
-          <a href="#blog" class="nav-link">Blog</a>
-          <a href="#contact" class="nav-link">Contact</a>
+          {nav.map(item => (
+            <a href={item.href} class:list={['nav-link', { 'is-active': isActive(item.href) }]}>{item.label}</a>
+          ))}
         </nav>
       </div>
     </header>
@@ -42,22 +56,27 @@ const { title = 'Sneh Patel', description = 'Portfolio' } = Astro.props;
         <div class="flex items-center justify-between">
           <div>© {new Date().getFullYear()} Snehtiger Patel</div>
           <div class="space-x-3">
-            <a href="#" class="hover:underline">GitHub</a>
-            <a href="#" class="hover:underline">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/ssp27" class="hover:underline">LinkedIn</a>
+            <a href="https://github.com/snehtigerpatel" class="hover:underline">GitHub</a>
+            <a href="https://www.instagram.com/snehtigerpatel/" class="hover:underline">Instagram</a>
           </div>
         </div>
       </div>
     </footer>
 
-    <!-- global scroll-reveal and scrollspy script (keeps z-index intact) -->
+    <!-- global scroll-reveal script (keeps z-index intact) -->
     <script is:inline>
       (function () {
         if (typeof window === 'undefined') return;
 
-        // reveal elements
+        // reveal elements — supports data-delay (ms) for staggered entrances
         const reveals = () => {
           const els = document.querySelectorAll('.reveal');
           if (!els.length) return;
+          els.forEach(function (el) {
+            var d = el.getAttribute('data-delay');
+            if (d) el.style.transitionDelay = d + 'ms';
+          });
           if ('IntersectionObserver' in window) {
             const io = new IntersectionObserver((entries, obs) => {
               entries.forEach(e => {
@@ -78,24 +97,91 @@ const { title = 'Sneh Patel', description = 'Portfolio' } = Astro.props;
           if (hero) requestAnimationFrame(() => hero.classList.add('reveal-visible'));
           reveals();
         });
+      })();
+    </script>
+    <!-- section-aware background glow: tint follows the chapter in view -->
+    <script is:inline>
+      (function () {
+        if (typeof window === 'undefined') return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var a = document.getElementById('glow-a');
+        var b = document.getElementById('glow-b');
+        if (!a || !b || !('IntersectionObserver' in window)) return;
 
-        // scrollspy
-        const navLinks = Array.from(document.querySelectorAll('header a.nav-link'));
-        const sections = Array.from(document.querySelectorAll('main [id]'));
-        if (sections.length && 'IntersectionObserver' in window) {
-          const spy = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                const id = entry.target.id;
-                navLinks.forEach(a => {
-                  const href = a.getAttribute('href') || '';
-                  a.classList.toggle('is-active', href === `#${id}`);
-                });
-              }
-            });
-          }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
-          sections.forEach(s => spy.observe(s));
+        /* one soft wash per chapter — accent glow + faint secondary hue.
+           Round 5: stronger opacities so each chapter feels distinct. */
+        var GRADIENTS = {
+          data: 'radial-gradient(ellipse 55% 40% at 15% 20%, rgba(34,211,238,0.28) 0%, transparent 65%), radial-gradient(ellipse 45% 35% at 85% 75%, rgba(14,116,144,0.22) 0%, transparent 65%)',
+          edu: 'radial-gradient(ellipse 55% 40% at 80% 15%, rgba(167,139,250,0.28) 0%, transparent 65%), radial-gradient(ellipse 45% 35% at 15% 80%, rgba(34,211,238,0.14) 0%, transparent 65%)',
+          cricket: 'radial-gradient(ellipse 60% 40% at 50% 8%, rgba(233,185,73,0.26) 0%, transparent 65%), radial-gradient(ellipse 45% 35% at 85% 85%, rgba(74,222,128,0.18) 0%, transparent 65%)',
+          agency: 'radial-gradient(ellipse 55% 40% at 80% 15%, rgba(251,113,133,0.26) 0%, transparent 65%), radial-gradient(ellipse 45% 35% at 15% 85%, rgba(233,185,73,0.14) 0%, transparent 65%)',
+          entertainment: 'radial-gradient(ellipse 55% 40% at 80% 15%, rgba(251,113,133,0.28) 0%, transparent 65%), radial-gradient(ellipse 45% 35% at 15% 85%, rgba(233,185,73,0.14) 0%, transparent 65%)',
+          lens: 'radial-gradient(ellipse 55% 40% at 20% 25%, rgba(251,146,60,0.26) 0%, transparent 65%), radial-gradient(ellipse 45% 35% at 85% 70%, rgba(233,185,73,0.14) 0%, transparent 65%)'
+        };
+
+        var showing = null; /* 'a' | 'b' | null */
+        var current = '';
+
+        function show(chapter) {
+          if (chapter === current) return;
+          current = chapter;
+          document.body.setAttribute('data-chapter', chapter);
+          var next = showing === 'a' ? b : a;
+          var prev = showing === 'a' ? a : b;
+          next.style.background = GRADIENTS[chapter];
+          next.classList.add('on');
+          if (prev) prev.classList.remove('on');
+          showing = showing === 'a' ? 'b' : 'a';
         }
+
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var ch = entry.target.getAttribute('data-chapter');
+              if (ch && GRADIENTS[ch]) show(ch);
+            }
+          });
+        }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+        document.querySelectorAll('[data-chapter]').forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+    <!-- scroll polish: glass header + gentle parallax drift on the glow
+         and the photo strips. rAF-throttled, passive, skipped entirely
+         under reduced motion and on narrow screens (strips only). -->
+    <script is:inline>
+      (function () {
+        if (typeof window === 'undefined') return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var header = document.querySelector('.site-header');
+        var glow = document.querySelector('.chapter-glow');
+        var strips = Array.prototype.slice.call(document.querySelectorAll('.photo-strip'));
+        var ticking = false;
+
+        function onScroll() {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            ticking = false;
+            var y = window.scrollY || 0;
+            if (header) header.classList.toggle('header-scrolled', y > 24);
+            /* glow drifts slowly against the scroll, so sections flow */
+            if (glow) glow.style.transform = 'translateY(' + (y * 0.06).toFixed(1) + 'px)';
+            /* photo strips drift a touch as they pass through the viewport */
+            if (window.innerWidth >= 768 && strips.length) {
+              var vh = window.innerHeight;
+              strips.forEach(function (strip) {
+                var r = strip.getBoundingClientRect();
+                if (r.bottom < -80 || r.top > vh + 80) return;
+                var progress = (r.top + r.height / 2 - vh / 2) / vh; /* -0.5..0.5 */
+                var shift = Math.max(-12, Math.min(12, progress * -24));
+                strip.style.transform = 'translateY(' + shift.toFixed(1) + 'px)';
+              });
+            }
+          });
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
       })();
     </script>
   </body>

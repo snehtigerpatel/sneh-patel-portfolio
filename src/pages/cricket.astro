@@ -1,0 +1,85 @@
+---
+import Layout from '../components/Layout.astro';
+
+const teams = [
+  'Jersey Giants', 'Mumbai Gymkhana', 'Philadelphia Warhawks', 'Indus CC', 'Warriors CC',
+  'Woodward CC', 'Red Lions CC', 'Jetha XI', 'Legends CC', 'Bensalem Fighters',
+  'Underdogs XI', 'Chicago Catchers', 'Samp Army', 'RDU Army', 'Daredevils CC',
+  'DD XI', 'Stumperz CC', 'Challengers CC', 'Drexel University CC',
+];
+const leagues = [
+  'Millennium Cricket League', 'Greater Philadelphia Cricket League', 'Cricket League of New Jersey (CLNJ)',
+  'Bat & Ball Cricket League T-20', 'Delaware Cup', 'StarSportsUS', 'Philadelphia Metropolitan Cricket League',
+  'Washington Cricket League', 'US Cricket League (USCL)', 'Tennis Cricket League', 'Bensalem Premier League',
+  'NJSBCL', 'Samanvay Premier League', 'American College Cricket', 'NJ Premier League T20',
+  'New Jersey Premier Cricket League (NJPCL)', 'Delaware Premier League (DPL)', 'Turbo Cup',
+  'Philadelphia Premier League (PPL)', 'National College Cricket Association', 'Delaware United Cricket League (DUCL)',
+  'LA Open 2021 Championship', 'Prairie View Cricket Complex', 'South Jersey Cricket Festival',
+  'CS Bhullar and Maninder Kaur Bhullar Memorial Tournament', 'Minor League Cricket', 'Millennium Twenty20',
+  'Garden State Cup', 'Burlington County Premier League', 'British Officers Cricket Club',
+  'Greater Delaware Cricket League', 'Unity Cup 2023', 'Unity Cricket League',
+];
+const notable = [
+  'Faf Du Plessis', 'Imad Wasim', 'Lance Klusener', 'Trevor Penney', 'Andries Gous', 'Isuru Udana',
+  'Rohan Mustafa', 'Karim Jannat', 'Charith Asalanka', 'Sharjeel Khan', 'Qais Ahmed', 'Asghar Afghan',
+  'Sneh Patel', 'Sahil Diwan', 'Sharafuddin Ashraf', 'Amir Hamza Hotak', 'Taimoor Ali', 'Umair Ali', 'Brandon Taylor',
+];
+const gameCards = [
+  { tag: 'Founder & Manager', tagClass: 'tag-cricket', cardClass: 'card-cricket', pop: true, title: 'Philadelphia Warhawks — SBYT Youth Cricket Tournament', description: 'Founder and manager of the Philadelphia Warhawks. SBYT 2026 brought 83 teams, 844 players and 129 matches across 9 states. Season 3 comes to New Jersey, March–April 2027, building toward 100 teams.', url: 'https://www.instagram.com/philadelphiawarhawks/' },
+  { tag: 'Founder & President', tagClass: 'tag-cricket', cardClass: 'card-cricket', title: 'Bensalem Premier League', description: 'Founder and President of the Bensalem Premier League since February 2016.', url: 'https://www.cricclubs.com/BPLPA' },
+  { tag: 'Cricket Talent Agency', tagClass: 'tag-cricket', cardClass: 'card-cricket', pop: true, title: 'Cricketera — @officialcricketera', description: 'Cricket talent agency connecting players to leagues worldwide. Player and partner inquiries by DM.', url: 'https://www.instagram.com/officialcricketera/' },
+  { tag: 'The Manager’s View', tagClass: 'tag-cricket', cardClass: 'card-cricket', title: 'Cricket, up close — @snehtigerpatel', description: 'The manager’s view: reels, indoor cricket and life around the game.', url: 'https://www.instagram.com/snehtigerpatel/' },
+];
+---
+<Layout title="Sneh Patel — Cricket" description="Sneh Patel — the cricket journey: a decade of playing across leagues and teams, and the tournaments he runs today.">
+  <section class="container pt-16 pb-10 md:pt-24" data-chapter="cricket">
+    <span class="kicker kicker-cricket reveal">The Game</span>
+    <div class="chapter-rule chapter-rule-cricket reveal"></div>
+    <h1 class="display-title h-grad h-grad-cricket text-4xl md:text-5xl font-bold mb-4 reveal">Cricket</h1>
+    <div class="max-w-2xl">
+      <p class="text-slate-300 mb-4 reveal">The true measure of a cricketer is not in the headline moments, but in the endurance of the journey. Starting in 2015, and building major statistics since 2016, the commitment of playing approximately 55 games, year after year, transcends mere talent. This isn't just a record book; it is a profound display of unwavering consistency, grit, and a deep-seated love for the game that has only grown stronger with every season and every single one of those hundreds of matches.</p>
+      <p class="text-slate-300 mb-4 reveal">Nearly a decade of continuous competition has built what I believe is a truly remarkable cricketing legacy! This journey is measured not just in my runs and wickets, but in the countless leagues I've challenged and the many teams I've had the honor of representing.</p>
+      <p class="text-slate-300 reveal">I want to extend a huge thank you to every club that has been a part of this amazing journey, and every league that has provided the competitive stage. The commitment I've shown across this multitude of environments is truly inspiring, and I'm proud of the dedication it represents.</p>
+    </div>
+  </section>
+
+  <section class="container py-10">
+    <h2 class="display-title text-2xl font-bold mb-4 reveal">Teams Represented</h2>
+    <p class="mb-10 reveal">{teams.map(t => (<span class="skill-chip">{t}</span>))}</p>
+    <h2 class="display-title text-2xl font-bold mb-4 reveal">Leagues and Tournaments Competed In</h2>
+    <p class="reveal">{leagues.map(l => (<span class="skill-chip">{l}</span>))}</p>
+  </section>
+
+  <section class="container py-10">
+    <span class="kicker kicker-cricket reveal">Behind the Scenes</span>
+    <h2 class="display-title h-grad h-grad-cricket text-3xl font-bold mb-3 reveal">Moments from Team Operations</h2>
+    <p class="text-slate-300 mb-8 max-w-2xl reveal">The essential work that keeps the squad in the game.</p>
+    <div class="photo-strip">
+      <figure class="photo-figure reveal" data-delay="0">
+        <img src="/photos/samp-army-abu-dhabi-t10-2024.jpg" alt="Samp Army team photo at Zayed Cricket Stadium, Abu Dhabi T10 2024" loading="lazy" />
+        <figcaption><b>Samp Army — Abu Dhabi T10, 2024.</b> Representative and manager for the franchise, alongside Faf du Plessis, Imad Wasim, Lance Klusener and Trevor Penney.</figcaption>
+      </figure>
+    </div>
+    <h3 class="display-title text-xl font-bold mt-10 mb-4 reveal">2024 Notable Players and Coaches</h3>
+    <p class="reveal">{notable.map(n => (<span class="skill-chip">{n}</span>))}</p>
+  </section>
+
+  <section class="container py-10">
+    <span class="kicker kicker-cricket reveal">Management &amp; Coaching</span>
+    <h2 class="display-title h-grad h-grad-cricket text-3xl font-bold mb-3 reveal">Cricket, Management &amp; Coaching</h2>
+    <p class="text-slate-300 mb-8 max-w-2xl reveal">The love that never left the building. I run the Philadelphia Warhawks and the SBYT youth tournament — one of the biggest youth tournaments in the USA.</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      {gameCards.map(p => (
+        <article class:list={['project-card', 'card-cricket', 'bg-card', 'border', 'rounded-lg', 'p-6', 'reveal', { 'card-pop': p.pop }]}>
+          <span class="card-tag tag-cricket">{p.tag}</span>
+          <h3 class="font-semibold text-lg text-white mt-3">{p.title}</h3>
+          <p class="text-slate-300 mt-2">{p.description}</p>
+          <div class="mt-4">
+            <a class="text-accent hover:underline" href={p.url}>View project <span class="card-arrow">→</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="mt-8 reveal"><a class="text-accent font-medium hover:underline" href="/#game">See the cricket chapter on the homepage →</a></p>
+  </section>
+</Layout>
